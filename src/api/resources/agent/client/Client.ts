@@ -264,6 +264,10 @@ export class AgentClient {
      * details endpoint reports the shop's rating explicitly. `product_id` is the
      * numeric listing id.
      *
+     * **amazon-ae results are priced in UAE dirhams**: `price` is in fils
+     * (hundredths of a dirham) and `currency_code` is `AED` on every result.
+     * Prices are not converted.
+     *
      * @param {Zinc.AgentProductSearchRequest} request
      * @param {AgentClient.RequestOptions} requestOptions - Request-specific configuration.
      *

@@ -2,6 +2,11 @@
 
 import type * as Zinc from "../index.js";
 
+/**
+ * Body of every request-validation 422.
+ */
 export interface HttpValidationError {
-    detail?: Zinc.ValidationError[] | undefined;
+    error: Zinc.ValidationErrorEnvelope;
+    /** FastAPI's raw validation errors, kept for clients that already parse them. Prefer `error`. */
+    detail: Zinc.ValidationError[];
 }

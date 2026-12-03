@@ -36,7 +36,7 @@ export namespace AgentProductOffersResponse {
         export interface Item {
             /** Retailer's identifier for this offer. Amazon: the offer listing id. */
             offer_id?: (string | null) | undefined;
-            /** Item price in cents, excluding shipping. */
+            /** Item price in cents, excluding shipping. On a `prime_only` offer, the Prime member price. */
             price?: number | undefined;
             /** Item condition. */
             condition?: Item.Condition | undefined;
@@ -46,8 +46,10 @@ export namespace AgentProductOffersResponse {
             seller?: Item.Seller | undefined;
             /** Shipped by the retailer rather than the seller. Amazon: the offer ships with Prime. */
             marketplace_fulfilled?: boolean | undefined;
-            /** Amazon only. Only Prime members can buy this offer. */
+            /** Amazon only. Only Prime members can buy this offer at `price`, e.g. a Prime-exclusive deal. Amazon Business orders don't get that price: see `non_prime_price`. */
             prime_only?: boolean | undefined;
+            /** Amazon only. On a `prime_only` New offer, the price in cents everyone else pays, read from the product page's buy box. Omitted when the offer isn't `prime_only` or the price couldn't be read. Amazon Business may price the item differently again. */
+            non_prime_price?: (number | null) | undefined;
             /** Ships from outside the United States. */
             international?: boolean | undefined;
             /** Amazon only. Add-on item that can only be bought alongside other items. */

@@ -835,6 +835,12 @@ product's would be misleading; `brand` carries the shop name, and the
 details endpoint reports the shop's rating explicitly. `product_id` is the
 numeric listing id.
 
+**amazon-ae results are priced in UAE dirhams**: `price` is in fils
+(hundredths of a dirham) and `currency_code` is `AED` on every result.
+Prices are not converted.
+
+A search page that comes back with no results is not billed.
+
 **Billing.** This is a metered data call: $0.01 is drawn from your wallet per successful request, before any order is placed. An empty wallet gets `402` instead. Sandbox (`zn_test_`) calls are free, return synthetic sample data (marked `X-Zinc-Test-Data: synthetic`) and never touch the live wallet, up to 10,000 per account per UTC day; past that they get `429` until midnight UTC.
 </dd>
 </dl>
@@ -1677,6 +1683,10 @@ the *shop*, not the listing, and reporting a seller's rating as the
 product's would be misleading; `brand` carries the shop name, and the
 details endpoint reports the shop's rating explicitly. `product_id` is the
 numeric listing id.
+
+**amazon-ae results are priced in UAE dirhams**: `price` is in fils
+(hundredths of a dirham) and `currency_code` is `AED` on every result.
+Prices are not converted.
 </dd>
 </dl>
 </dd>

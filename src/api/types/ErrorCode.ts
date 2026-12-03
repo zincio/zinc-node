@@ -9,6 +9,7 @@ export const ErrorCode = {
     AccountSuspended: "account_suspended",
     NotFound: "not_found",
     AlreadyExists: "already_exists",
+    Conflict: "conflict",
     ValidationError: "validation_error",
     InsufficientFunds: "insufficient_funds",
     AuthorizationPending: "authorization_pending",

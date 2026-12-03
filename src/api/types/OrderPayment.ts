@@ -16,7 +16,9 @@ export interface OrderPayment {
     /** Connect mode: the end-customer's Stripe Customer id (cus_…) on the connected account. Required to charge a *reusable* saved card off-session; omit only for a one-time, unattached payment method. */
     customer?: (string | null) | undefined;
     /** Connect mode: the customer's margin on the order. */
-    margin?: (Zinc.MarginSpec | null) | undefined;
+    margin?: (Zinc.OrderPaymentMargin | null) | undefined;
+    /** Connect mode with margin type 'remainder': exactly what the end-customer's card is charged, in cents. Must cover max_price plus Zinc's fee and Stripe's processing fee; you keep the rest. */
+    customer_charge?: (number | null) | undefined;
 }
 
 export namespace OrderPayment {

@@ -30,7 +30,7 @@ export interface GetProductDetailsProductsProductIdGetResponse {
     product_description?: (string | null) | undefined;
     /** Long-form description (Shopify, Etsy). Plain text on Etsy; may contain HTML on Shopify. */
     description?: (string | null) | undefined;
-    /** Price in cents (minor units of `currency_code` on Etsy). Amazon: the buy-box price, which is not always present and is often not the cheapest offer — use the offers endpoint for pricing. Best Buy: the `New` condition price. Shopify: the default variant's price. */
+    /** Price in cents (minor units of `currency_code` on Etsy). Amazon: the buy-box price, which is not always present and is often not the cheapest offer — use the offers endpoint for pricing; when `prime_only` is set, the Prime member price. Best Buy: the `New` condition price. Shopify: the default variant's price. */
     price?: (number | null) | undefined;
     /** Average product rating, 0–5 (Amazon, Walmart, Best Buy). Not set on Etsy — see `shop_review_average`. */
     stars?: (number | null) | undefined;
@@ -66,6 +66,10 @@ export interface GetProductDetailsProductsProductIdGetResponse {
     original_retail_price?: (number | null) | undefined;
     /** Amazon only. Shipping price in cents. */
     ship_price?: (number | null) | undefined;
+    /** Amazon only. `price` is a Prime-exclusive deal price, available only to Prime members. Amazon Business orders don't get it: see `non_prime_price`. */
+    prime_only?: boolean | undefined;
+    /** Amazon only. When `prime_only` is set, the price in cents everyone else pays, from the buy box. Omitted otherwise or when it couldn't be read. Amazon Business may price the item differently again. */
+    non_prime_price?: (number | null) | undefined;
     /** Amazon only. Number of customer questions. */
     question_count?: (number | null) | undefined;
     /** Amazon only. Shipping weight and package size. */
