@@ -11,5 +11,6 @@
 export const ShippingSpeed = {
     FastFree: "fast_free",
     Fastest: "fastest",
+    Consolidated: "consolidated",
 } as const;
 export type ShippingSpeed = (typeof ShippingSpeed)[keyof typeof ShippingSpeed];

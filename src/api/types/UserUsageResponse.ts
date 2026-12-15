@@ -3,8 +3,14 @@
 import type * as Zinc from "../index.js";
 
 export interface UserUsageResponse {
+    /** Length of the window in days. */
     window_days: number;
+    /** Start of the current window: midnight UTC on its oldest day. */
     since: string;
-    metrics: Record<string, Zinc.UsageMetric>;
+    /** Placed orders and their API fees. */
+    orders: Zinc.OrderUsage;
+    /** Data endpoint usage keyed by endpoint: `search` (`/search`), `product_search` (`/products/search`), `offers` (`/products/offers`), `details` (`/products/details`) and `wishlists` (`/products/wishlists`). `/agent/*` calls count toward the matching key. */
+    metrics: Record<string, Zinc.DataUsageMetric>;
+    /** Most recent data calls, newest first, up to `recent`. */
     recent: Zinc.RecentCall[];
 }

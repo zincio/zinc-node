@@ -40,6 +40,12 @@ export interface OrderResponse {
     fulfillment?: Zinc.OrderFulfillment | undefined;
     /** When Zinc last got an answer about this order's status or tracking from the retailer or a carrier (UTC). An answer of 'no tracking yet' counts; failed attempts do not. Null until the first successful check. */
     status_checked_at?: (string | null) | undefined;
+    /** Whether `POST /orders/{id}/cancel` would be accepted now. Null where cancelling placed orders is not enabled. */
+    cancellable?: (boolean | null) | undefined;
+    /** When `cancellable` is false, why: `already_shipped`, `already_final`, `retailer_unsupported`, `cancellation_in_progress`, `order_in_progress`, `retailer_declined` (an earlier cancel was refused) or `too_many_attempts`. */
+    cancellable_reason?: (string | null) | undefined;
+    /** The latest request to cancel this order after it was placed, if any. */
+    cancellation?: (Zinc.OrderCancellationResponse | null) | undefined;
     created_at: string;
     updated_at: string;
 }

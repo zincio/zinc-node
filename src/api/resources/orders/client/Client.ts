@@ -911,7 +911,14 @@ export class OrdersClient {
     }
 
     /**
-     * Cancel an order by its ID. Orders can only be cancelled if they are pending.
+     * Cancel an order by its ID.
+     *
+     * A pending order is cancelled and refunded at once (`204`). Where enabled, a
+     * placed order that hasn't shipped can be cancelled too: Zinc asks the
+     * retailer and answers `202` with the cancellation, which ends in
+     * `order.cancelled` or `order.cancellation_failed`; calling again while it
+     * runs returns the same cancellation. Otherwise `409 order_not_cancellable`
+     * with `details.reason`.
      *
      * @param {Zinc.CancelOrderOrdersOrderIdCancelPostRequest} request
      * @param {OrdersClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -922,21 +929,22 @@ export class OrdersClient {
      *
      * @example
      *     await client.orders.cancelOrder({
-     *         order_id: "order_id"
+     *         order_id: "order_id",
+     *         body: {}
      *     })
      */
     public cancelOrder(
         request: Zinc.CancelOrderOrdersOrderIdCancelPostRequest,
         requestOptions?: OrdersClient.RequestOptions,
-    ): core.HttpResponsePromise<void> {
+    ): core.HttpResponsePromise<Zinc.OrderCancellationResponse | undefined> {
         return core.HttpResponsePromise.fromPromise(this.__cancelOrder(request, requestOptions));
     }
 
     private async __cancelOrder(
         request: Zinc.CancelOrderOrdersOrderIdCancelPostRequest,
         requestOptions?: OrdersClient.RequestOptions,
-    ): Promise<core.WithRawResponse<void>> {
-        const { order_id: orderId, authorization } = request;
+    ): Promise<core.WithRawResponse<Zinc.OrderCancellationResponse | undefined>> {
+        const { order_id: orderId, authorization, body: _body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -953,7 +961,10 @@ export class OrdersClient {
             ),
             method: "POST",
             headers: _headers,
+            contentType: "application/json",
             queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -961,7 +972,10 @@ export class OrdersClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: undefined, rawResponse: _response.rawResponse };
+            return {
+                data: _response.body as Zinc.OrderCancellationResponse | undefined,
+                rawResponse: _response.rawResponse,
+            };
         }
 
         if (_response.error.reason === "status-code") {

@@ -17,6 +17,7 @@ export const ErrorCode = {
     ExpiredToken: "expired_token",
     AccessDenied: "access_denied",
     PaymentFailed: "payment_failed",
+    PaymentPending: "payment_pending",
     PaymentMethodRequired: "payment_method_required",
     PaymentRequired: "payment_required",
     InvalidPaymentMethod: "invalid_payment_method",

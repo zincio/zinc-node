@@ -314,6 +314,14 @@ describe("OrdersClient", () => {
                     payment: { state: "state", authorized_cents: 1, fee_cents: 1 },
                     customer_notifications: { email: "email" },
                     status_checked_at: "2024-01-15T09:30:00Z",
+                    cancellable: true,
+                    cancellable_reason: "cancellable_reason",
+                    cancellation: {
+                        id: "id",
+                        order_id: "order_id",
+                        status: "requested",
+                        requested_at: "2024-01-15T09:30:00Z",
+                    },
                     created_at: "2024-01-15T09:30:00Z",
                     updated_at: "2024-01-15T09:30:00Z",
                 },
@@ -494,6 +502,20 @@ describe("OrdersClient", () => {
                 concessions: [{ concern: "gift", code: "code" }],
             },
             status_checked_at: "2024-01-15T09:30:00Z",
+            cancellable: true,
+            cancellable_reason: "cancellable_reason",
+            cancellation: {
+                id: "id",
+                order_id: "order_id",
+                status: "requested",
+                failure_reason: "already_shipped",
+                retailer_reason: "retailer_reason",
+                refund_amount: 1,
+                requested_at: "2024-01-15T09:30:00Z",
+                submitted_at: "2024-01-15T09:30:00Z",
+                deadline_at: "2024-01-15T09:30:00Z",
+                resolved_at: "2024-01-15T09:30:00Z",
+            },
             created_at: "2024-01-15T09:30:00Z",
             updated_at: "2024-01-15T09:30:00Z",
         };
@@ -778,6 +800,20 @@ describe("OrdersClient", () => {
                 concessions: [{ concern: "gift", code: "code" }],
             },
             status_checked_at: "2024-01-15T09:30:00Z",
+            cancellable: true,
+            cancellable_reason: "cancellable_reason",
+            cancellation: {
+                id: "id",
+                order_id: "order_id",
+                status: "requested",
+                failure_reason: "already_shipped",
+                retailer_reason: "retailer_reason",
+                refund_amount: 1,
+                requested_at: "2024-01-15T09:30:00Z",
+                submitted_at: "2024-01-15T09:30:00Z",
+                deadline_at: "2024-01-15T09:30:00Z",
+                resolved_at: "2024-01-15T09:30:00Z",
+            },
             created_at: "2024-01-15T09:30:00Z",
             updated_at: "2024-01-15T09:30:00Z",
         };
@@ -861,24 +897,46 @@ describe("OrdersClient", () => {
     test("cancelOrder (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new ZincClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = {};
+        const rawResponseBody = {
+            id: "id",
+            order_id: "order_id",
+            status: "requested",
+            failure_reason: "already_shipped",
+            retailer_reason: "retailer_reason",
+            refund_amount: 1,
+            requested_at: "2024-01-15T09:30:00Z",
+            submitted_at: "2024-01-15T09:30:00Z",
+            deadline_at: "2024-01-15T09:30:00Z",
+            resolved_at: "2024-01-15T09:30:00Z",
+        };
 
-        server.mockEndpoint().post("/orders/order_id/cancel").respondWith().statusCode(200).build();
+        server
+            .mockEndpoint()
+            .post("/orders/order_id/cancel")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
 
         const response = await client.orders.cancelOrder({
             order_id: "order_id",
+            body: {},
         });
-        expect(response).toEqual(undefined);
+        expect(response).toEqual(rawResponseBody);
     });
 
     test("cancelOrder (2)", async () => {
         const server = mockServerPool.createServer();
         const client = new ZincClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
-
+        const rawRequestBody = null;
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
             .post("/orders/order_id/cancel")
+            .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(422)
             .jsonBody(rawResponseBody)
@@ -887,6 +945,7 @@ describe("OrdersClient", () => {
         await expect(async () => {
             return await client.orders.cancelOrder({
                 order_id: "order_id",
+                body: null,
             });
         }).rejects.toThrow(Zinc.UnprocessableEntityError);
     });

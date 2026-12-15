@@ -12,7 +12,8 @@ describe("UsageClient", () => {
         const rawResponseBody = {
             window_days: 1,
             since: "since",
-            metrics: { key: { total: 1, prev_total: 1, series: [1] } },
+            orders: { total: 1, prev_total: 1, series: [1], fees: 1 },
+            metrics: { key: { total: 1, prev_total: 1, series: [1], ever_used: true, fees: 1 } },
             recent: [
                 {
                     endpoint: "endpoint",
