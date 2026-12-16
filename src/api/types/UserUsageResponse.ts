@@ -9,7 +9,7 @@ export interface UserUsageResponse {
     since: string;
     /** Placed orders and their API fees. */
     orders: Zinc.OrderUsage;
-    /** Data endpoint usage keyed by endpoint: `search` (`/search`), `product_search` (`/products/search`), `offers` (`/products/offers`), `details` (`/products/details`) and `wishlists` (`/products/wishlists`). `/agent/*` calls count toward the matching key. */
+    /** Data endpoint usage keyed by endpoint: `search` (`/search`), `product_search` (`/products/search`), `offers` (`/products/offers`) and `details` (`/products/details`). `/agent/*` calls count toward the matching key. */
     metrics: Record<string, Zinc.DataUsageMetric>;
     /** Most recent data calls, newest first, up to `recent`. */
     recent: Zinc.RecentCall[];

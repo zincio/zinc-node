@@ -29,6 +29,8 @@ export const ErrorCode = {
     UnsupportedCountry: "unsupported_country",
     RetailerCountryNotSupported: "retailer_country_not_supported",
     GuestCheckoutNotSupported: "guest_checkout_not_supported",
+    InstructionsOutOfScope: "instructions_out_of_scope",
+    InstructionsNotAvailable: "instructions_not_available",
     InvalidVariant: "invalid_variant",
     UnsupportedProduct: "unsupported_product",
     OutOfStock: "out_of_stock",

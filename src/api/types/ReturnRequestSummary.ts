@@ -10,6 +10,8 @@ export interface ReturnRequestSummary {
     resolution_notes?: (string | null) | undefined;
     items?: Zinc.ReturnRequestItem[] | undefined;
     label_urls?: string[] | undefined;
+    /** One entry per package going back to the retailer, each with its own return ID, label and tracking. A return spanning several retailer orders has several; most have one. Empty until the return is filed. */
+    shipments?: Zinc.ReturnShipmentResponse[] | undefined;
     /** Total wallet credit issued for this return, in cents. 0 until a credit is issued (and on returns resolved without one). Credits are append-only, so this is the running total across every credit and reversal on the return, not the last one. */
     credited_amount?: number | undefined;
     created_at: string;
