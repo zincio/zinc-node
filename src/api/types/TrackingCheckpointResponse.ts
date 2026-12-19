@@ -12,9 +12,13 @@ export interface TrackingCheckpointResponse {
     status: Zinc.TrackingStatus;
     /** Carrier-provided description of the scan. */
     message: string;
+    /** City of the scan, when reported. */
     city?: (string | null) | undefined;
+    /** State or region of the scan, when reported. */
     state?: (string | null) | undefined;
+    /** Country of the scan, when reported. */
     country?: (string | null) | undefined;
+    /** Postal code of the scan, when reported. */
     zip?: (string | null) | undefined;
     /** Free-form location string when city/state are absent. */
     location?: (string | null) | undefined;

@@ -9,11 +9,17 @@ import type * as Zinc from "../../../../index.js";
  *     }
  */
 export interface RetailerCredentialsUpdate {
+    /** Short ID of the saved account (`zn_acct_…`). */
     short_id: string;
+    /** Your API key, as `Bearer YOUR_API_KEY`. */
     authorization?: string | null;
+    /** New login email. Omit to keep the current one. */
     email?: string | null;
+    /** New login password. Omit to keep the current one. */
     password?: string | null;
+    /** New retailer, e.g. `amazon`. Omit to keep the current one. */
     retailer?: string | null;
+    /** New two-factor (TOTP) secret. Omit to keep the current one. */
     totp_secret?: string | null;
     /** Full payment card number (encrypted at rest, never returned). Omit or null to keep the stored number; an empty string removes it. */
     card_number?: string | null;

@@ -6,8 +6,12 @@ import type * as Zinc from "../index.js";
  * List of orders for a particular user_id
  */
 export interface OrderListResponse {
+    /** The orders on this page. */
     orders: Zinc.OrderResponse[];
+    /** Total number of orders matching your filters, across all pages. */
     total: number;
+    /** Maximum number of orders per page. */
     limit: number;
+    /** Number of orders skipped before this page. */
     offset: number;
 }

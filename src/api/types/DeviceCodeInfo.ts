@@ -5,7 +5,9 @@
  * only what the agent chose to say about itself.
  */
 export interface DeviceCodeInfo {
+    /** The code shown to the person approving the sign-in. */
     user_code: string;
+    /** Name the agent or device gave itself. */
     name: string;
     /** Runtime guessed from the requesting User-Agent (claude-code, codex, curl, …). */
     source: string;

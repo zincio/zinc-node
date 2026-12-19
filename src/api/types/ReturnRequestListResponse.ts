@@ -3,6 +3,8 @@
 import type * as Zinc from "../index.js";
 
 export interface ReturnRequestListResponse {
+    /** The returns on this page. */
     return_requests: Zinc.ReturnRequestResponse[];
+    /** Total number of returns matching your filters, across all pages. */
     total: number;
 }

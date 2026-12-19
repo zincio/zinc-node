@@ -6,7 +6,9 @@ import type * as Zinc from "../index.js";
  * Response from the product search endpoint.
  */
 export interface ProductSearchResponse {
+    /** Status of the search, e.g. `completed`. */
     status: string;
+    /** Matching products. */
     results?: Zinc.ProductSearchResult[] | undefined;
     /** Amazon only: the filters (facets) Amazon offers for this search. Null for other retailers. */
     refinements?: (Zinc.SearchRefinementGroup[] | null) | undefined;

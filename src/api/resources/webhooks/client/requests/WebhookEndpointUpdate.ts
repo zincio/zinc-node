@@ -7,6 +7,7 @@
  *     }
  */
 export interface WebhookEndpointUpdate {
+    /** Your API key, as `Bearer YOUR_API_KEY`. */
     authorization?: string | null;
     /** Absolute http(s) URL that receives order and return events. */
     url: string;

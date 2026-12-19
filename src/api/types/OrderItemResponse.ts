@@ -9,17 +9,32 @@ import type * as Zinc from "../index.js";
  * ``OrderItemResponse.model_validate(item)`` rather than enumerating fields.
  */
 export interface OrderItemResponse {
+    /** Order item ID. Use it to open a return for this item. */
     id: string;
+    /** Product page URL you ordered. */
     url: string;
+    /** Number of units ordered. */
     quantity: number;
+    /** The product options you asked for, such as color or size. Null when none were given. */
     variant?: (Zinc.ProductVariant[] | null) | undefined;
+    /** Conditions you allowed. Null means no constraint. */
     condition_in?: (Zinc.ProductCondition[] | null) | undefined;
+    /** Conditions you ruled out. Null means no constraint. */
     condition_not_in?: (Zinc.ProductCondition[] | null) | undefined;
+    /** The personalization you asked for. Null when none was given. */
+    personalization?: (string | null) | undefined;
+    /** What was done with `personalization`: set once the order is placed (`applied`) or fails because it couldn't be entered (`not_applied`). Null on items without personalization and until then. */
+    personalization_outcome?: (Zinc.PersonalizationOutcome | null) | undefined;
+    /** `pending`, `processing`, `ordered`, `shipped`, `available_for_pickup` (waiting at a carrier facility to be collected), `delivered`, `cancelled`, `failed`, or `skipped` (the order was placed without this item, because `fulfillment.items` allowed it). */
     status: Zinc.OrderItemStatus;
+    /** Why the item was cancelled, when known. Null otherwise. */
     cancellation_reason?: (string | null) | undefined;
+    /** Why a `skipped` item could not be bought, as an error code such as `product_out_of_stock`. Null otherwise. */
     error_type?: (string | null) | undefined;
     /** Ids of the `tracking_numbers[]` known to carry this item, best effort. Null when unknown (never an empty list). The reverse of `tracking_numbers[].order_item_ids`. */
     tracking_number_ids?: (string[] | null) | undefined;
+    /** When the item was created (UTC). */
     created_at: string;
+    /** When the item was last updated (UTC). */
     updated_at: string;
 }

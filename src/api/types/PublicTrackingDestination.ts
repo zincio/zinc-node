@@ -7,10 +7,16 @@
  * on the shipping address (street, city, state, ZIP, country) is shown.
  */
 export interface PublicTrackingDestination {
+    /** Street address. */
     address_line1?: (string | null) | undefined;
+    /** Apartment, suite or unit. */
     address_line2?: (string | null) | undefined;
+    /** City or town. */
     city?: (string | null) | undefined;
+    /** State, province or region. */
     state?: (string | null) | undefined;
+    /** Postal code. */
     postal_code?: (string | null) | undefined;
+    /** Two-letter country code (ISO 3166-1 alpha-2). */
     country?: (string | null) | undefined;
 }

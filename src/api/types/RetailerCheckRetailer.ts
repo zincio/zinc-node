@@ -8,6 +8,7 @@ export interface RetailerCheckRetailer {
     retailer: string;
     /** Brand slug, e.g. 'amazon' */
     brand: string;
+    /** Retailer name for display. */
     display_name?: (string | null) | undefined;
     /** The market this storefront is, or null when unscoped. */
     country?: (string | null) | undefined;

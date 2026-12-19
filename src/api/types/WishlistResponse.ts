@@ -6,10 +6,15 @@ import type * as Zinc from "../index.js";
  * An Amazon wishlist or gift list, as scraped from its public page.
  */
 export interface WishlistResponse {
+    /** The retailer hosting the list. */
     retailer: string;
+    /** URL of the list. */
     url?: (string | null) | undefined;
+    /** Title of the list. */
     wishlist_title?: (string | null) | undefined;
+    /** The list owner's description, if any. */
     wishlist_description?: (string | null) | undefined;
+    /** The products on the list. */
     products?: Zinc.WishlistProduct[] | undefined;
     /** Accepts any additional properties */
     [key: string]: any;

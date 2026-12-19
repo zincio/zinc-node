@@ -10,6 +10,7 @@ import type * as Zinc from "../index.js";
  * approve the spend in Link; the wallet is charged the API fee only.
  */
 export interface OrderPayment {
+    /** How the order is paid for. `wallet`: your prepaid wallet. `connect`: your end-customer's saved card, through Stripe Connect. `link`: a one-time card from your connected Link wallet. */
     mode?: OrderPayment.Mode | undefined;
     /** Connect mode: the end-customer's vaulted payment-method id on the connected account. Required for connect mode. Link mode: which card in your Link wallet pays (from GET /users/link-wallet/payment-methods); omitted, your default Link card. */
     payment_method?: (string | null) | undefined;
@@ -22,6 +23,7 @@ export interface OrderPayment {
 }
 
 export namespace OrderPayment {
+    /** How the order is paid for. `wallet`: your prepaid wallet. `connect`: your end-customer's saved card, through Stripe Connect. `link`: a one-time card from your connected Link wallet. */
     export const Mode = {
         Wallet: "wallet",
         Card: "card",

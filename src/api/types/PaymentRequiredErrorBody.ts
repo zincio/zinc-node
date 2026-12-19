@@ -3,6 +3,7 @@
 import type * as Zinc from "../index.js";
 
 export interface PaymentRequiredErrorBody {
+    /** What went wrong. */
     error: Zinc.ErrorDetail;
     /** Same text as `error.message`, kept for clients that read it. Prefer `error`. */
     detail: string;

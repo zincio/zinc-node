@@ -10,9 +10,14 @@ import type * as Zinc from "../index.js";
  * 17track URL and Zinc alias are deliberately NOT exposed here.
  */
 export interface PublicTrackingShipment {
+    /** Shipping carrier, e.g. `ups`. */
     carrier: string;
+    /** The carrier's tracking number. */
     tracking_number: string;
+    /** Where the package is, according to the carrier. */
     status?: (Zinc.TrackingStatus | null) | undefined;
+    /** The carrier's delivery estimate, as a local date at the destination. Null when it hasn't given one. */
     estimated_delivery_date?: (string | null) | undefined;
+    /** Carrier scans for this package. */
     checkpoints?: Zinc.TrackingCheckpointResponse[] | undefined;
 }

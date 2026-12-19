@@ -7,9 +7,11 @@
  * fulfillment output that may be partial. All amounts are in cents.
  */
 export interface OrderCartItem {
+    /** Product name as the retailer shows it. */
     name?: (string | null) | undefined;
     /** Retailer product identifier (Amazon ASIN, Walmart item number, SKU) when one is visible on the page. Often absent — do not rely on it to join rows back to the requested products. */
     product_id?: (string | null) | undefined;
+    /** Number of units in this row. */
     quantity?: (number | null) | undefined;
     /** Price per unit. */
     unit_price?: (number | null) | undefined;

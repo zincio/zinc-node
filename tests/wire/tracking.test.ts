@@ -12,7 +12,7 @@ describe("TrackingClient", () => {
         const rawResponseBody = {
             order_id: "order_id",
             current_status: "pending",
-            estimated_delivery_date: "estimated_delivery_date",
+            estimated_delivery_date: "2023-01-15",
             destination: {
                 address_line1: "address_line1",
                 address_line2: "address_line2",

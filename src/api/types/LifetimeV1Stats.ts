@@ -8,13 +8,18 @@
  * in-code cold-start fallback constant.
  */
 export interface LifetimeV1Stats {
+    /** Orders successfully placed through the v1 API. */
     orders_successful: number;
+    /** Total value of those orders, in cents. */
     gmv_cents: number;
+    /** Date the v1 figures were taken. */
     as_of: string;
+    /** `computed`: from the latest periodic snapshot. `seeded`: a fixed fallback used before a snapshot exists. */
     source?: LifetimeV1Stats.Source | undefined;
 }
 
 export namespace LifetimeV1Stats {
+    /** `computed`: from the latest periodic snapshot. `seeded`: a fixed fallback used before a snapshot exists. */
     export const Source = {
         Seeded: "seeded",
         Computed: "computed",

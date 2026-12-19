@@ -67,6 +67,8 @@ export * from "./OrderTimelineResponse.js";
 export * from "./OrderUsage.js";
 export * from "./OrganizationWalletSummary.js";
 export * from "./PaymentRequiredErrorBody.js";
+export * from "./PersonalizationField.js";
+export * from "./PersonalizationOutcome.js";
 export * from "./ProductCondition.js";
 export * from "./ProductSearchResponse.js";
 export * from "./ProductSearchResult.js";

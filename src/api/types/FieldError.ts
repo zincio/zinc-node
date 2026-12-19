@@ -8,10 +8,15 @@
  * can show "state should be 'NY', got 'New York'" instead of a bare count.
  */
 export interface FieldError {
+    /** Dotted path to the field, e.g. `shipping_address.state`. */
     field: string;
+    /** Error code, e.g. `invalid_state_code`. */
     code: string;
+    /** Why the value was rejected. */
     message?: string | undefined;
+    /** The value that was rejected. */
     received?: unknown | undefined;
+    /** Suggested correction, when known. */
     expected?: (string | null) | undefined;
     /** Accepts any additional properties */
     [key: string]: any;

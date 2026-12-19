@@ -4,8 +4,12 @@
  * What a completed claim moved onto the account.
  */
 export interface SandboxClaimResponse {
+    /** Whether the sandbox now belongs to your account. */
     claimed: boolean;
+    /** Number of sandbox orders moved to your account. */
     orders_moved: number;
+    /** Number of sandbox API keys moved to your account. */
     keys_moved: number;
+    /** Plain-language result, for display. */
     message: string;
 }

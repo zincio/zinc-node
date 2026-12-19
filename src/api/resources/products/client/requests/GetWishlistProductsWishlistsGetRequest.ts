@@ -11,5 +11,6 @@ export interface GetWishlistProductsWishlistsGetRequest {
     url: string;
     /** Read at most this many pages of the list (default: all) */
     pages?: number | null;
+    /** Your API key, as `Bearer YOUR_API_KEY`. */
     authorization?: string | null;
 }

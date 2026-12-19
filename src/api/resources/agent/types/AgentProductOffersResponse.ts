@@ -109,10 +109,14 @@ export namespace AgentProductOffersResponse {
                     name?: string | undefined;
                     /** Shipping price in cents. */
                     price?: number | undefined;
+                    /** How long delivery takes, in days. */
                     delivery_days?: Item.DeliveryDays | undefined;
                 }
 
                 export namespace Item {
+                    /**
+                     * How long delivery takes, in days.
+                     */
                     export interface DeliveryDays {
                         /** Earliest delivery, in days. */
                         min?: number | undefined;

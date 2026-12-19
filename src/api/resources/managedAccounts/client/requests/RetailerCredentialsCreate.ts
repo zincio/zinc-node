@@ -9,8 +9,11 @@ import type * as Zinc from "../../../../index.js";
  *     }
  */
 export interface RetailerCredentialsCreate {
+    /** Your API key, as `Bearer YOUR_API_KEY`. */
     authorization?: string | null;
+    /** Login email for the retailer account. */
     email: string;
+    /** Login password for the retailer account. Never returned. */
     password?: string | null;
     /** Retailer name (e.g., 'amazon'). If null, applies as default credentials. */
     retailer?: string | null;
@@ -18,6 +21,7 @@ export interface RetailerCredentialsCreate {
     totp_secret?: string | null;
     /** Full number of the account's payment card, for retailers that ask to re-enter it at checkout (encrypted at rest, never returned). */
     card_number?: string | null;
+    /** Retailer-specific settings for the account. */
     retailer_config?: Record<string, unknown> | null;
     /** `business` for a Walmart Business or Amazon Business login, else `personal`. Only the `walmart` and `amazon` storefronts accept `business`. A Walmart Business order runs on business.walmart.com; an Amazon Business login signs in at business.amazon.com and shops on www.amazon.com. */
     account_type?: Zinc.CredentialAccountType;

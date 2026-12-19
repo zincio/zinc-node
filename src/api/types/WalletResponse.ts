@@ -14,11 +14,17 @@ import type * as Zinc from "../index.js";
  * drift.
  */
 export interface WalletResponse {
+    /** Wallet ID. */
     id: string;
+    /** ID of the user who owns the wallet. */
     user_id: number;
+    /** Wallet balance in cents. To check whether an order is covered, use `spendable_balance`. */
     balance: number;
+    /** Kind of wallet. `purchases` pays for orders. */
     wallet_type: Zinc.WalletType;
+    /** When the wallet was created (UTC). */
     created_at: string;
+    /** When the wallet was last updated (UTC). */
     updated_at: string;
     /** Balance available to spend on orders, in cents. Excludes in-flight Connect hold reservations, which transiently inflate `balance`. This is the figure the order balance check compares against. */
     spendable_balance?: number | undefined;

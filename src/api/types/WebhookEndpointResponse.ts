@@ -5,6 +5,8 @@
  * signs them. Both are null until registered.
  */
 export interface WebhookEndpointResponse {
+    /** Where webhook events are sent. Null until you register a URL. */
     webhook_url: string | null;
+    /** Secret used to sign webhook events, so you can verify them. Null until you register a URL. */
     webhook_secret: string | null;
 }

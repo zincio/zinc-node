@@ -22,12 +22,15 @@ import type * as Zinc from "../../../../index.js";
 export interface OrderCreate {
     /** Restrict the 402 to a single payment method (e.g. 'stripe', 'tempo', or 'x402'). Omit to advertise every configured method. Use this when your client can satisfy only one rail — it avoids returning multiple WWW-Authenticate challenges, which many HTTP clients mishandle. */
     method?: string | null;
+    /** Payment credential answering the 402 challenge. Omit it on the first request. */
     authorization?: string | null;
     /** Set to 'true' for test mode: the 402 offers testnet rails only (Tempo testnet, Base Sepolia, Solana devnet), and the order is simulated in the sandbox — no real funds, no retailer order. The X-Api-Key returned is a zn_test_ key. */
     "x-test-mode"?: string | null;
     /** Optional key (max 36 characters) that makes this request safe to retry after a timeout or dropped connection. Equivalent to the `idempotency_key` body field: send either one, or both with the same value. A header and body field that differ are rejected with 400 before anything is created or charged. Use a fresh unique value (e.g. a UUID) for each distinct order, and the same value when retrying that order. Keys never expire. Keys are scoped to the paying wallet. A replay is detected after the payment proof is verified but before it is settled, so the retry is never charged: it answers 409 `already_exists` with the original order's id in `error.details.order_id` (absent only if the two requests arrived concurrently) and the payer's API key in the `X-Api-Key` response header — read the order with GET /orders/{order_id}. */
     "Idempotency-Key"?: string | null;
+    /** Products to buy in this order. At least one. */
     products: Zinc.OrderProduct[];
+    /** Where to ship the order. */
     shipping_address: Zinc.Address;
     /** Maximum price (in cents) allowed for an order before it is finalized. */
     max_price: number;

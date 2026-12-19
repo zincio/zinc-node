@@ -6,6 +6,8 @@ import type * as Zinc from "../index.js";
  * A user's recent bulk-upload batches (newest first).
  */
 export interface BulkBatchListResponse {
+    /** Your bulk-upload batches, newest first. */
     batches?: Zinc.BulkBatchResponse[] | undefined;
+    /** Total number of batches, across all pages. */
     total: number;
 }

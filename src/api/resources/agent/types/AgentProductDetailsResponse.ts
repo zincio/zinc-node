@@ -208,11 +208,16 @@ export namespace AgentProductDetailsResponse {
      * Amazon only. Shipping weight and package size.
      */
     export interface PackageDimensions {
+        /** Shipping weight. */
         weight?: PackageDimensions.Weight | undefined;
+        /** Package size. */
         size?: PackageDimensions.Size | undefined;
     }
 
     export namespace PackageDimensions {
+        /**
+         * Shipping weight.
+         */
         export interface Weight {
             /** Numeric amount. */
             amount?: number | undefined;
@@ -220,13 +225,22 @@ export namespace AgentProductDetailsResponse {
             unit?: string | undefined;
         }
 
+        /**
+         * Package size.
+         */
         export interface Size {
+            /** Package width. */
             width?: Size.Width | undefined;
+            /** Package depth. */
             depth?: Size.Depth | undefined;
+            /** Package length. */
             length?: Size.Length | undefined;
         }
 
         export namespace Size {
+            /**
+             * Package width.
+             */
             export interface Width {
                 /** Numeric amount. */
                 amount?: number | undefined;
@@ -234,6 +248,9 @@ export namespace AgentProductDetailsResponse {
                 unit?: string | undefined;
             }
 
+            /**
+             * Package depth.
+             */
             export interface Depth {
                 /** Numeric amount. */
                 amount?: number | undefined;
@@ -241,6 +258,9 @@ export namespace AgentProductDetailsResponse {
                 unit?: string | undefined;
             }
 
+            /**
+             * Package length.
+             */
             export interface Length {
                 /** Numeric amount. */
                 amount?: number | undefined;

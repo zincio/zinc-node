@@ -6,6 +6,8 @@ import type * as Zinc from "../index.js";
  * Response model for list of retailer credentials.
  */
 export interface RetailerCredentialsListResponse {
+    /** Your saved retailer accounts. */
     credentials: Zinc.RetailerCredentialsResponse[];
+    /** Total number of saved accounts, across all pages. */
     total: number;
 }

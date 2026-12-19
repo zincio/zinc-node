@@ -6,11 +6,17 @@ import type * as Zinc from "../index.js";
  * The issued key, plus what the agent needs to act on it right away.
  */
 export interface ApiKeyExchangeResponse {
+    /** API key ID. */
     id: string;
+    /** The API key itself. Keep it secret. */
     key: string;
+    /** The label you gave the key, if any. */
     name: string | null;
+    /** Whether the key can be used. */
     is_active: boolean;
+    /** True for a test key, whose requests go to the sandbox. */
     is_test: boolean;
+    /** When the key was created (UTC). */
     created_at: string;
     /** Spendable wallet balance of the account the key belongs to. */
     wallet_balance_cents: number;
@@ -18,5 +24,6 @@ export interface ApiKeyExchangeResponse {
     sandbox?: (Zinc.SandboxClaimSummary | null) | undefined;
     /** Wallet credit granted alongside this key, if the account earned one, with a few items it is known to cover. */
     starter_credit?: (Zinc.StarterCredit | null) | undefined;
+    /** Same value as `key`. */
     api_key?: string | undefined;
 }

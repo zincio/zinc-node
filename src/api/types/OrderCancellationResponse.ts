@@ -3,7 +3,9 @@
 import type * as Zinc from "../index.js";
 
 export interface OrderCancellationResponse {
+    /** Cancellation ID. */
     id: string;
+    /** The order being cancelled. */
     order_id: string;
     /** `requested` (accepted, about to ask the retailer), `submitted` (the retailer was asked; waiting for it to confirm), `succeeded` (cancelled and refunded) or `failed`. */
     status: Zinc.OrderCancellationStatus;
@@ -13,9 +15,12 @@ export interface OrderCancellationResponse {
     retailer_reason?: (string | null) | undefined;
     /** Cents refunded when `succeeded`. */
     refund_amount?: (number | null) | undefined;
+    /** When you requested the cancellation (UTC). */
     requested_at: string;
+    /** When Zinc asked the retailer to cancel (UTC). Null until then. */
     submitted_at?: (string | null) | undefined;
     /** When the cancel fails as `retailer_timeout` if the retailer hasn't confirmed it. */
     deadline_at?: (string | null) | undefined;
+    /** When the cancellation succeeded or failed (UTC). Null until then. */
     resolved_at?: (string | null) | undefined;
 }

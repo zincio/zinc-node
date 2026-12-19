@@ -3,6 +3,7 @@
 import type * as Zinc from "../index.js";
 
 export interface CaseMessageResponse {
+    /** Message ID. */
     id: string;
     /** `customer` (you or a teammate), `zinc` (our support team), or `system` (status changes, reopens, credits). */
     author: CaseMessageResponse.Author;
@@ -10,8 +11,11 @@ export interface CaseMessageResponse {
     author_name?: (string | null) | undefined;
     /** True when the caller wrote this message. */
     from_you?: boolean | undefined;
+    /** The message text. */
     body: string;
+    /** Files attached to the message. */
     attachments?: Zinc.CaseAttachment[] | undefined;
+    /** When the message was sent (UTC). */
     created_at: string;
 }
 

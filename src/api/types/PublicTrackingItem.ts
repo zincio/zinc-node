@@ -6,8 +6,12 @@ import type * as Zinc from "../index.js";
  * An ordered item shown on the public tracking page.
  */
 export interface PublicTrackingItem {
+    /** Product page URL. */
     url: string;
+    /** Number of units ordered. */
     quantity: number;
+    /** The product options ordered, such as color or size. Null when none were given. */
     variant?: (unknown[] | null) | undefined;
+    /** Current status of this item. */
     status: Zinc.OrderItemStatus;
 }

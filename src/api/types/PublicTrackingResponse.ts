@@ -10,11 +10,16 @@ import type * as Zinc from "../index.js";
  * items — everything except the recipient's name and phone.
  */
 export interface PublicTrackingResponse {
+    /** Order ID. */
     order_id: string;
+    /** The order's current status. */
     current_status: Zinc.OrderStatus;
-    /** Best-known order-level delivery estimate (destination-local calendar date); per-package estimates are on each shipment. */
+    /** Best-known order-level delivery estimate, as a calendar day; per-package estimates are on each shipment. */
     estimated_delivery_date?: (string | null) | undefined;
+    /** Where the order is headed, without the recipient's name or phone number. */
     destination: Zinc.PublicTrackingDestination;
+    /** One entry per package. Empty until tracking is available. */
     shipments: Zinc.PublicTrackingShipment[];
+    /** The products in the order. */
     items: Zinc.PublicTrackingItem[];
 }

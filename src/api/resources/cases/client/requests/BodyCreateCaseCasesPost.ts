@@ -11,10 +11,16 @@ import type * as Zinc from "../../../../index.js";
  *     }
  */
 export interface BodyCreateCaseCasesPost {
+    /** Your API key, as `Bearer YOUR_API_KEY`. */
     authorization?: string | null;
+    /** The order the case is about. */
     order_id: string;
+    /** What the case is about. `return` also needs `return_request_id`. */
     reason: Zinc.CaseReason;
+    /** Your message to Zinc support. */
     body?: string;
+    /** The return the case is about. Only with `reason=return`. */
     return_request_id?: string | null;
+    /** Files to attach: up to 5, as JPEG, PNG, WebP, HEIC or PDF, 25 MB each. */
     files?: core.file.Uploadable[] | undefined;
 }

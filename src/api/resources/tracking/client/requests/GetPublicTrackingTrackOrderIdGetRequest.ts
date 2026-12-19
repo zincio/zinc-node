@@ -7,5 +7,6 @@
  *     }
  */
 export interface GetPublicTrackingTrackOrderIdGetRequest {
+    /** Order ID. */
     order_id: string;
 }

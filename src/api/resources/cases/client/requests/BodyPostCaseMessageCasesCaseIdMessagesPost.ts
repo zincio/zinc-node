@@ -9,8 +9,12 @@ import type * as core from "../../../../../core/index.js";
  *     }
  */
 export interface BodyPostCaseMessageCasesCaseIdMessagesPost {
+    /** Case ID. */
     case_id: string;
+    /** Your API key, as `Bearer YOUR_API_KEY`. */
     authorization?: string | null;
+    /** Your message to Zinc support. */
     body?: string;
+    /** Files to attach: up to 5, as JPEG, PNG, WebP, HEIC or PDF, 25 MB each. */
     files?: core.file.Uploadable[] | undefined;
 }

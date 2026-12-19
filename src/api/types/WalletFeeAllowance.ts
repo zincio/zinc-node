@@ -8,8 +8,11 @@
  * its normal fee again with nothing to do.
  */
 export interface WalletFeeAllowance {
+    /** Fee-free orders you were given. */
     orders_granted: number;
+    /** Fee-free orders you have left. */
     orders_remaining: number;
+    /** Fee-free data calls you were given. */
     data_calls_granted: number;
     /** May lag live usage by up to a minute: data calls are metered in batches. */
     data_calls_remaining: number;

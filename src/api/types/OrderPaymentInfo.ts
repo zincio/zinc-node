@@ -11,20 +11,28 @@
  * ``captured_cents``; the difference to ``authorized_cents`` is released.
  */
 export interface OrderPaymentInfo {
+    /** Always `card`. */
     mode?: OrderPaymentInfo.Mode | undefined;
     /** authorized | captured | released | refunded | … */
     state: string;
+    /** Amount held on the card when the order was created. */
     authorized_cents: number;
+    /** Zinc's API fee for the order. */
     fee_cents: number;
     /** Card-processing fee grossed into the amount above, the same way a wallet top-up and a Connect charge gross it in. */
     stripe_fee_cents?: (number | null) | undefined;
+    /** Amount actually charged to the card. Null until the order is placed. */
     captured_cents?: (number | null) | undefined;
+    /** Stripe payment method ID (`pm_…`) of the card. */
     payment_method?: (string | null) | undefined;
+    /** Stripe PaymentIntent ID (`pi_…`) for the hold. */
     payment_intent_id?: (string | null) | undefined;
+    /** True for test-mode orders that never reached Stripe. */
     simulated?: boolean | undefined;
 }
 
 export namespace OrderPaymentInfo {
+    /** Always `card`. */
     export const Mode = {
         Card: "card",
     } as const;

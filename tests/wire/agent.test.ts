@@ -33,6 +33,8 @@ describe("AgentClient", () => {
                     variant: [{ label: "label", value: "value" }],
                     condition_in: ["New"],
                     condition_not_in: ["New"],
+                    personalization: "personalization",
+                    personalization_outcome: { status: "applied", summary: "summary" },
                     status: "pending",
                     cancellation_reason: "cancellation_reason",
                     error_type: "error_type",

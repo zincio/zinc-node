@@ -6,13 +6,22 @@
 export interface BulkRowValidation {
     /** Zero-based row index in the uploaded file. */
     index: number;
+    /** Whether the row can be placed as an order. */
     ok: boolean;
+    /** Why the row is invalid. Empty when `ok` is true. */
     errors?: string[] | undefined;
+    /** Product URLs read from the row. Empty when the row could not be parsed. */
     product_urls?: string[] | undefined;
+    /** Quantity for each entry in `product_urls`, in the same order. */
     quantities?: number[] | undefined;
+    /** Recipient's full name. Null when the row could not be parsed. */
     recipient?: (string | null) | undefined;
+    /** City, state and postal code the order would ship to. Null when the row could not be parsed. */
     destination?: (string | null) | undefined;
+    /** The row's price ceiling, in cents. Null when the row could not be parsed. */
     max_price?: (number | null) | undefined;
+    /** Short ID of the saved retailer account the row would be placed on, if it names one. */
     retailer_credentials_id?: (string | null) | undefined;
+    /** Columns that don't map to an order field, returned as uploaded. */
     passthrough?: Record<string, unknown> | undefined;
 }

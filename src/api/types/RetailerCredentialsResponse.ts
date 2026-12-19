@@ -6,9 +6,13 @@ import type * as Zinc from "../index.js";
  * Response model for retailer credentials.
  */
 export interface RetailerCredentialsResponse {
+    /** Internal ID of the saved account. */
     id: string;
+    /** Short ID (`zn_acct_…`). Send it as `retailer_credentials_id` to order on this account. */
     short_id: string;
+    /** Login email for the retailer account. */
     email: string;
+    /** Retailer the account is for, e.g. `amazon`. Null when it applies as the default. */
     retailer: string | null;
     /** The storefront this credential logs in to. NULL when its `retailer` slug has no catalog row — the two are kept in step automatically, so a NULL here means the slug is not (yet) a known storefront. */
     retailer_id?: (number | null) | undefined;
@@ -26,11 +30,14 @@ export interface RetailerCredentialsResponse {
     cooldown_minutes?: (number | null) | undefined;
     /** When this credential was last released after a job completed. */
     last_used_at?: (string | null) | undefined;
+    /** Retailer-specific settings for the account. */
     retailer_config?: (Record<string, unknown> | null) | undefined;
     /** `business` for a Walmart Business or Amazon Business login, else `personal`. Only the `walmart` and `amazon` storefronts accept `business`. A Walmart Business order runs on business.walmart.com; an Amazon Business login signs in at business.amazon.com and shops on www.amazon.com. */
     account_type?: Zinc.CredentialAccountType | undefined;
     /** Email address to forward retailer emails to for verification and 2FA code extraction. */
     forwarding_email: string;
+    /** When the account was saved (UTC). */
     created_at: string;
+    /** When the account was last updated (UTC). */
     updated_at: string;
 }

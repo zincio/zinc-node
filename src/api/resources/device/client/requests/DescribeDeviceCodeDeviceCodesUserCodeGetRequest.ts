@@ -7,5 +7,6 @@
  *     }
  */
 export interface DescribeDeviceCodeDeviceCodesUserCodeGetRequest {
+    /** The code shown to the person approving the sign-in. */
     user_code: string;
 }

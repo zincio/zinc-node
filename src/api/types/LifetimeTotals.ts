@@ -4,6 +4,8 @@
  * Combined v1 + v2 all-time totals.
  */
 export interface LifetimeTotals {
+    /** Orders successfully placed. */
     orders_successful: number;
+    /** Total value of those orders, in cents. */
     gmv_cents: number;
 }

@@ -11,11 +11,17 @@ import type * as Zinc from "../index.js";
  * growing loose top-level keys on the job output.
  */
 export interface ErrorDetails {
+    /** Error code for the failure. */
     code: string;
+    /** Human-readable failure message. */
     message: string;
+    /** The product the failure is about; matches an item's `url`. Null when it isn't about one specific product. */
     url?: (string | null) | undefined;
+    /** Why the shipping address was rejected. Only set on `invalid_shipping_address` failures. */
     address_validation_reasons?: string[] | undefined;
+    /** Individual fields that failed validation. Empty when there is no per-field breakdown. */
     field_errors?: Zinc.FieldError[] | undefined;
+    /** Order lines the retailer rejected. Empty when it did not reject specific lines. */
     line_rejections?: Zinc.LineRejection[] | undefined;
     /** Accepts any additional properties */
     [key: string]: any;

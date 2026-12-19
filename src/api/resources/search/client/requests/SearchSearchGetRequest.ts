@@ -21,5 +21,6 @@ export interface SearchSearchGetRequest {
     sort?: Zinc.SearchSort;
     /** Return at most this many results (1-50). One search is one billed call either way. */
     limit?: number | null;
+    /** Your API key, as `Bearer YOUR_API_KEY`. */
     authorization?: string | null;
 }

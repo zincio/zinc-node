@@ -3,6 +3,7 @@
 import type * as Zinc from "../index.js";
 
 export interface ReturnShipmentResponse {
+    /** Return shipment ID. */
     id: string;
     /** The retailer order this package goes back against. A return that spans several retailer orders has one shipment per order. Null when it wasn't recorded. */
     merchant_order_id?: (string | null) | undefined;
@@ -10,7 +11,22 @@ export interface ReturnShipmentResponse {
     merchant_return_id?: (string | null) | undefined;
     /** Tracking number on this package's return label. */
     tracking_number?: (string | null) | undefined;
+    /** Carrier for this package's return label. Null when unknown. */
     carrier?: (Zinc.Carrier | null) | undefined;
-    /** This package's mail-back labels. Every one also appears in the return's flat `label_urls`. */
+    /** This package's mail-back labels. Every one also appears in the return's flat `label_urls`. On a `qr_dropoff` package it is the QR code to show at the drop-off location instead. */
     label_urls?: string[] | undefined;
+    /** How this package goes back. `label`: print the label and attach it to the package. `qr_dropoff`: no box or label needed; show the QR code in `label_urls` at `dropoff_location` by `dropoff_by`, and the store packs and ships it. Null until it has a label. */
+    return_method?: (ReturnShipmentResponse.ReturnMethod | null) | undefined;
+    /** Where a `qr_dropoff` package goes, as the retailer names it (e.g. "The UPS Store", "Any Whole Foods location"). */
+    dropoff_location?: (string | null) | undefined;
+    /** The last day to drop off a `qr_dropoff` package. */
+    dropoff_by?: (string | null) | undefined;
+}
+
+export namespace ReturnShipmentResponse {
+    export const ReturnMethod = {
+        Label: "label",
+        QrDropoff: "qr_dropoff",
+    } as const;
+    export type ReturnMethod = (typeof ReturnMethod)[keyof typeof ReturnMethod];
 }

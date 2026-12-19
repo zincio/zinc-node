@@ -13,5 +13,6 @@ export interface ListReturnRequestsReturnsGetRequest {
     search?: string | null;
     /** Filter by return status */
     status?: string | null;
+    /** Your API key, as `Bearer YOUR_API_KEY`. */
     authorization?: string | null;
 }

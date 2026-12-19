@@ -9,6 +9,7 @@ import type * as Zinc from "../../../../index.js";
  *     }
  */
 export interface CreateDeviceCodeDeviceCodePostRequest {
+    /** Optional. Your sandbox key, as `Bearer zn_test_…`, to move its orders onto the account that approves. */
     authorization?: string | null;
     body: Zinc.DeviceCodeCreate | null;
 }

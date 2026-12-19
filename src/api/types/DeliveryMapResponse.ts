@@ -6,7 +6,10 @@ import type * as Zinc from "../index.js";
  * Recent delivered orders as deduplicated, anonymized map points.
  */
 export interface DeliveryMapResponse {
+    /** The map points. */
     points: Zinc.DeliveryMapPoint[];
+    /** How many days of deliveries are included. */
     window_days: number;
+    /** When this data was generated (UTC). */
     generated_at: string;
 }

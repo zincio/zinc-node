@@ -5,7 +5,10 @@
  *     {}
  */
 export interface ListBulkUploadsOrdersBulkGetRequest {
+    /** Number of batches to return */
     limit?: number;
+    /** Number of batches to skip */
     offset?: number;
+    /** Your API key, as `Bearer YOUR_API_KEY`. */
     authorization?: string | null;
 }

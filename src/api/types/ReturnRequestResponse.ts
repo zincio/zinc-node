@@ -3,20 +3,30 @@
 import type * as Zinc from "../index.js";
 
 export interface ReturnRequestResponse {
+    /** Return ID. */
     id: string;
+    /** The order the items came from. */
     order_id: string;
+    /** `open`: under review. `approved`: accepted. `denied`: declined. `credited`: you were given wallet credit instead of sending the item back. */
     status: Zinc.ReturnRequestStatus;
+    /** Why the items are being returned. */
     reason: Zinc.ReturnRequestReason;
+    /** The notes you sent with the return request. */
     notes: string | null;
+    /** Zinc's explanation of the outcome, if any. */
     resolution_notes?: (string | null) | undefined;
+    /** The order items being returned, with quantities. */
     items?: Zinc.ReturnRequestItem[] | undefined;
+    /** Links to every return shipping label on this return. Empty until labels are available. */
     label_urls?: string[] | undefined;
     /** Deprecated: the first shipment's `merchant_return_id`. A return can have several shipments; read `shipments` instead. */
     merchant_return_id?: (string | null) | undefined;
-    /** One entry per package going back to the retailer, each with its own return ID, label and tracking. A return spanning several retailer orders has several; most have one. Empty until the return is filed. */
+    /** One entry per package going back to the retailer, each with its own return ID, label and tracking. A return spanning several retailer orders has several; most have one. Empty until the return is filed, and on a return approved as a refund without sending the item back (`resolution_notes` says so). */
     shipments?: Zinc.ReturnShipmentResponse[] | undefined;
     /** Total wallet credit issued for this return, in cents. 0 until a credit is issued (and on returns resolved without one). Credits are append-only, so this is the running total across every credit and reversal on the return, not the last one. */
     credited_amount?: number | undefined;
+    /** When the return was opened (UTC). */
     created_at: string;
+    /** When the return was last updated (UTC). */
     updated_at: string;
 }

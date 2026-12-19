@@ -39,5 +39,6 @@ export interface ListOrdersOrdersGetRequest {
     user_email?: string | null;
     /** Optional expansions. `tracking_events` embeds the full carrier checkpoint timeline (and latest status) on each tracking number; omitted by default to keep list payloads small. */
     include?: string | string[];
+    /** Your API key, as `Bearer YOUR_API_KEY`. */
     authorization?: string | null;
 }

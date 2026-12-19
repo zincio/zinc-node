@@ -14,10 +14,14 @@ import type * as Zinc from "../../../../index.js";
  *     }
  */
 export interface ReturnRequestCreate {
+    /** Your API key, as `Bearer YOUR_API_KEY`. */
     authorization?: string | null;
+    /** The order the items came from. */
     order_id: string;
     /** Per-product lines being returned */
     items: Zinc.ReturnRequestItem[];
+    /** Why the items are going back. `not_delivered` isn't filed with the retailer, since there is nothing to send back: the return is denied at once and a `not_received` support case is opened on the order to look into the delivery (or the order's open case is noted). Its items stay returnable if the package arrives later. */
     reason: Zinc.ReturnRequestReason;
+    /** Anything that helps explain the return, up to 2,000 characters. */
     notes?: string | null;
 }

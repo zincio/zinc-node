@@ -9,7 +9,10 @@
  * or per-point timestamp.
  */
 export interface DeliveryMapPoint {
+    /** Approximate latitude, from the ZIP code. */
     lat: number;
+    /** Approximate longitude, from the ZIP code. */
     long: number;
+    /** Emoji for the kind of item delivered. */
     emoji: string;
 }

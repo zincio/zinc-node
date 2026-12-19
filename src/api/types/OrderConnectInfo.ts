@@ -13,15 +13,24 @@
 export interface OrderConnectInfo {
     /** secured | captured | released | refunded | … */
     state: string;
+    /** Amount held on the end-customer's card when the order was created. */
     secured_amount?: (number | null) | undefined;
     /** Actual order cost (goods) captured when the order is placed. */
     order_cost?: (number | null) | undefined;
+    /** Your margin on the order. */
     customer_margin?: (number | null) | undefined;
+    /** Zinc's platform fee. */
     zinc_fee?: (number | null) | undefined;
+    /** Stripe's processing fee on the charge. */
     stripe_fee?: (number | null) | undefined;
+    /** Total charged to the end-customer: `order_cost` + `customer_margin` + `zinc_fee` + `stripe_fee`. */
     final_charge?: (number | null) | undefined;
+    /** Amount transferred to your connected account. */
     transfer_amount?: (number | null) | undefined;
+    /** Stripe PaymentIntent ID (`pi_…`) for the charge. */
     payment_intent_id?: (string | null) | undefined;
+    /** Your Stripe connected account ID (`acct_…`). */
     connected_account_id?: (string | null) | undefined;
+    /** True for test-mode orders that never reached Stripe. */
     simulated?: boolean | undefined;
 }

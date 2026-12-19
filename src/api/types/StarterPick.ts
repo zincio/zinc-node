@@ -4,8 +4,11 @@
  * One thing the starter credit is known to cover, with an orderable URL.
  */
 export interface StarterPick {
+    /** Product title. */
     title: string;
+    /** Product page URL. Send it as `products[].url` to `POST /orders`. */
     url: string;
+    /** Retailer selling the product. */
     retailer: string;
     /** Retailer list price when the pick was last verified; null when not yet checked. */
     price_cents?: (number | null) | undefined;

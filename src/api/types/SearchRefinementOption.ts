@@ -4,9 +4,12 @@
  * One value of an Amazon search filter.
  */
 export interface SearchRefinementOption {
+    /** Display name of the value. */
     name?: (string | null) | undefined;
     /** The filter term to apply: add it to the response's `rh`, comma-separated, and pass the result as `rh` on the next search. */
     id?: (string | null) | undefined;
+    /** Nesting level of the value within its group; 0 is the top level. */
     indent?: (number | null) | undefined;
+    /** Whether Amazon shows the value as a checkbox. */
     checkbox?: (boolean | null) | undefined;
 }

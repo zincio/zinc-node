@@ -7,6 +7,8 @@
  *     }
  */
 export interface DeleteRetailerCredentialsManagedAccountsShortIdDeleteRequest {
+    /** Short ID of the saved account (`zn_acct_…`). */
     short_id: string;
+    /** Your API key, as `Bearer YOUR_API_KEY`. */
     authorization?: string | null;
 }

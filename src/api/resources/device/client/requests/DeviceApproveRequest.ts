@@ -8,7 +8,10 @@
  *     }
  */
 export interface DeviceApproveRequest {
+    /** Your API key, as `Bearer YOUR_API_KEY`. */
     authorization?: string | null;
+    /** The code shown to the person approving the sign-in. */
     user_code: string;
+    /** True to approve the sign-in, false to deny it. */
     granted: boolean;
 }

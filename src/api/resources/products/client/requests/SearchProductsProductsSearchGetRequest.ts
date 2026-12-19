@@ -26,5 +26,6 @@ export interface SearchProductsProductsSearchGetRequest {
     i?: string | null;
     /** Amazon only (any other retailer is a 400). Further query-string parameters for Amazon's search page, URL-encoded as one value (`a=1&b=2`). */
     extra_params?: string | null;
+    /** Your API key, as `Bearer YOUR_API_KEY`. */
     authorization?: string | null;
 }

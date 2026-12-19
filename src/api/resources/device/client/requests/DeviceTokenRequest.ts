@@ -7,5 +7,6 @@
  *     }
  */
 export interface DeviceTokenRequest {
+    /** The `device_code` returned when the sign-in was started. */
     device_code: string;
 }

@@ -6,5 +6,6 @@ import type * as Zinc from "../index.js";
  * Wrapper for error responses.
  */
 export interface ErrorResponse {
+    /** What went wrong. */
     error: Zinc.ErrorDetail;
 }

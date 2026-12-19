@@ -7,6 +7,8 @@
  *     }
  */
 export interface GetOrderTimelineOrdersOrderIdTimelineGetRequest {
+    /** Order ID. */
     order_id: string;
+    /** Your API key, as `Bearer YOUR_API_KEY`. */
     authorization?: string | null;
 }

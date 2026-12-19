@@ -3,13 +3,16 @@
 import type * as Zinc from "../index.js";
 
 export interface ValidationErrorEnvelope {
+    /** Always `validation_error`. */
     code: ValidationErrorEnvelope.Code;
     /** Human-readable summary of the first few rejected inputs; `details.errors` lists every one. */
     message: string;
+    /** The rejected inputs. */
     details: Zinc.ValidationErrorDetails;
 }
 
 export namespace ValidationErrorEnvelope {
+    /** Always `validation_error`. */
     export const Code = {
         ValidationError: "validation_error",
     } as const;

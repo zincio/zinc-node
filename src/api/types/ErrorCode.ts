@@ -31,6 +31,8 @@ export const ErrorCode = {
     GuestCheckoutNotSupported: "guest_checkout_not_supported",
     InstructionsOutOfScope: "instructions_out_of_scope",
     InstructionsNotAvailable: "instructions_not_available",
+    PersonalizationOutOfScope: "personalization_out_of_scope",
+    PersonalizationNotAvailable: "personalization_not_available",
     InvalidVariant: "invalid_variant",
     UnsupportedProduct: "unsupported_product",
     OutOfStock: "out_of_stock",

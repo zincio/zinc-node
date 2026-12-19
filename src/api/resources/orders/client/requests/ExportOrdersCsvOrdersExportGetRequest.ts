@@ -33,5 +33,6 @@ export interface ExportOrdersCsvOrdersExportGetRequest {
     metadata_value?: string | null;
     /** Filter to orders placed by one org teammate, matched as a case-insensitive substring of their email. Only ever narrows within the caller's organization; a solo user can only match their own address. */
     user_email?: string | null;
+    /** Your API key, as `Bearer YOUR_API_KEY`. */
     authorization?: string | null;
 }

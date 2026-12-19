@@ -10,7 +10,9 @@ import type * as Zinc from "../../../../index.js";
  *     }
  */
 export interface CancelOrderOrdersOrderIdCancelPostRequest {
+    /** Order ID. */
     order_id: string;
+    /** Your API key, as `Bearer YOUR_API_KEY`. */
     authorization?: string | null;
     body: Zinc.CancelOrderRequest | null;
 }

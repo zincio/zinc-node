@@ -4,14 +4,20 @@
  * A single point on the customer-facing order timeline.
  */
 export interface OrderMilestone {
+    /** What happened. */
     type: OrderMilestone.Type;
+    /** Human-readable name for the milestone, e.g. `Order confirmed`. */
     label: string;
+    /** When it happened (UTC). */
     occurred_at: string;
+    /** Where the milestone came from: `order` (the order itself), `job` (placing it at the retailer), `tracking` (a tracking number was recorded) or `carrier_poll` (a carrier scan). */
     source: string;
+    /** Extra information such as carrier, tracking number or location. Contents vary by `type`; null when there is none. */
     detail?: (Record<string, unknown> | null) | undefined;
 }
 
 export namespace OrderMilestone {
+    /** What happened. */
     export const Type = {
         OrderCreated: "order_created",
         OrderPlaced: "order_placed",

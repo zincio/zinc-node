@@ -4,7 +4,10 @@
  * What claiming the agent's sandbox moved onto the approving account.
  */
 export interface SandboxClaimSummary {
+    /** Number of sandbox orders moved to the account. */
     orders_moved: number;
+    /** Number of sandbox API keys moved to the account. */
     keys_moved: number;
+    /** What the move means for your keys. */
     note?: string | undefined;
 }

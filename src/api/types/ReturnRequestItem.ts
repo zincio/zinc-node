@@ -4,6 +4,8 @@
  * A single product line on a return — which order item, how many.
  */
 export interface ReturnRequestItem {
+    /** ID of the order item being returned, from the order's `items[].id`. */
     order_item_id: string;
+    /** Number of units being returned. */
     quantity: number;
 }

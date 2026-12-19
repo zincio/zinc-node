@@ -12,12 +12,19 @@ import type * as Zinc from "../index.js";
  * internal detail.
  */
 export interface OrderJobResult {
+    /** Whether the order was placed. */
     success?: (boolean | null) | undefined;
+    /** Human-readable failure message. Null on success. */
     error?: (string | null) | undefined;
+    /** Error code for the failure, e.g. `product_out_of_stock`. Null on success. */
     error_type?: (string | null) | undefined;
+    /** Structured detail about the failure, when available. */
     error_details?: (Zinc.ErrorDetails | null) | undefined;
+    /** What the retailer charged, broken down. Null until the total is known. */
     price_components?: (Zinc.OrderPriceComponents | null) | undefined;
+    /** Delivery estimate given when the order was placed. For the latest carrier estimate, use `tracking_numbers[].estimated_delivery_date`. */
     estimated_delivery?: (string | null) | undefined;
+    /** The retailer's order numbers, as objects with `merchant_order_id` and, when known, `merchant` and `placed_at`. For plain strings, use the order's top-level `merchant_order_ids`. */
     merchant_order_ids?: (Record<string, unknown>[] | null) | undefined;
     /** Accepts any additional properties */
     [key: string]: any;

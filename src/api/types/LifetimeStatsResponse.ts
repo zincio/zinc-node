@@ -10,9 +10,14 @@ import type * as Zinc from "../index.js";
  * ``combined`` is the convenience sum of both.
  */
 export interface LifetimeStatsResponse {
+    /** Orders successfully placed through the current (v2) API. */
     orders_successful: number;
+    /** Total value of those orders, in cents. */
     gmv_cents: number;
+    /** When the v2 figures were computed (UTC). */
     v2_as_of: string;
+    /** All-time totals from the legacy v1 API. */
     v1: Zinc.LifetimeV1Stats;
+    /** v1 and v2 totals added together. */
     combined: Zinc.LifetimeTotals;
 }

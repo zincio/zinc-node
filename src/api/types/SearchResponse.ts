@@ -6,8 +6,11 @@ import type * as Zinc from "../index.js";
  * Response from the cross-retailer search endpoint.
  */
 export interface SearchResponse {
+    /** Status of the search, e.g. `completed`. */
     status: string;
+    /** The search text you sent. */
     query: string;
+    /** Matching listings. */
     results?: Zinc.Sku[] | undefined;
     /** How many orderable results the min_price/max_price clamp removed; null when no clamp was set. */
     excluded_by_price?: (number | null) | undefined;

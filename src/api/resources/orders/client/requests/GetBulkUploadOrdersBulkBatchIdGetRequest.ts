@@ -7,6 +7,8 @@
  *     }
  */
 export interface GetBulkUploadOrdersBulkBatchIdGetRequest {
+    /** Bulk-upload batch ID. */
     batch_id: string;
+    /** Your API key, as `Bearer YOUR_API_KEY`. */
     authorization?: string | null;
 }

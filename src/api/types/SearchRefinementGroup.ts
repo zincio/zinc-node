@@ -6,6 +6,8 @@ import type * as Zinc from "../index.js";
  * An Amazon search filter (e.g. Brand, Price, Department) and its values.
  */
 export interface SearchRefinementGroup {
+    /** Name of the filter, e.g. `Brand`. */
     group_name?: (string | null) | undefined;
+    /** The values you can filter by. */
     options?: Zinc.SearchRefinementOption[] | undefined;
 }

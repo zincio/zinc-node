@@ -8,6 +8,7 @@
  *     }
  */
 export interface GetProductDetailsProductsProductIdGetRequest {
+    /** The retailer's product identifier, e.g. an Amazon ASIN. */
     product_id: string;
     /** Zinc retailer slug: amazon, amazon-uk, amazon-ca, amazon-de, amazon-mx, amazon-fr, amazon-au, amazon-ae, walmart, bestbuy, etsy, or a catalogued Shopify store's slug (e.g. retailer=yetch; GET /retailers/check?url=... returns a store's slug). A store's domain is also accepted, as are the older amazon_uk-style codes. A Shopify store not yet in Zinc's catalog is added on a live key's first request for it by domain; any other unknown value is a 422. Responses carry the slug. */
     retailer: string;
@@ -17,5 +18,6 @@ export interface GetProductDetailsProductsProductIdGetRequest {
     newer_than?: number | null;
     /** Return immediately with status=processing */
     async?: boolean | null;
+    /** Your API key, as `Bearer YOUR_API_KEY`. */
     authorization?: string | null;
 }

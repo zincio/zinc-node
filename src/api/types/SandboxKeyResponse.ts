@@ -11,7 +11,9 @@ export interface SandboxKeyResponse {
     api_key: string;
     /** Same value as `api_key`; every key response carries both names. */
     key: string;
+    /** When the key expires, in plain language. */
     expires_policy: string;
+    /** Link to the sandbox quickstart. */
     quickstart_url: string;
     /** A complete valid body for POST /orders — try it as-is. */
     example_order: Record<string, unknown>;

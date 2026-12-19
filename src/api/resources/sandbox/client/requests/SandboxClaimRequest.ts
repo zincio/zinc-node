@@ -7,6 +7,8 @@
  *     }
  */
 export interface SandboxClaimRequest {
+    /** Your API key, as `Bearer YOUR_API_KEY`. */
     authorization?: string | null;
+    /** The claim token from the claim URL. */
     token: string;
 }

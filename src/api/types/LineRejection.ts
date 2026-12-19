@@ -4,10 +4,16 @@
  * One order line the retailer rejected, as it reported it (BizAPI).
  */
 export interface LineRejection {
+    /** Product page URL of the rejected line. */
     url?: (string | null) | undefined;
+    /** The retailer's product identifier. */
     product_id?: (string | null) | undefined;
+    /** Units you asked for. */
     requested_quantity?: (number | null) | undefined;
+    /** Units the retailer will currently sell you, when it says. Can be 0. */
     available_quantity?: (number | null) | undefined;
+    /** The retailer's own rejection codes. */
     codes?: string[] | undefined;
+    /** The retailer's own rejection messages. */
     messages?: string[] | undefined;
 }

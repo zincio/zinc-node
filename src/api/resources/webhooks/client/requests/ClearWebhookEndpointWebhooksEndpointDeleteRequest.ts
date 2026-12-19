@@ -5,5 +5,6 @@
  *     {}
  */
 export interface ClearWebhookEndpointWebhooksEndpointDeleteRequest {
+    /** Your API key, as `Bearer YOUR_API_KEY`. */
     authorization?: string | null;
 }

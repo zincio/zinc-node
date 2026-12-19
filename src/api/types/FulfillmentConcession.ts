@@ -4,20 +4,26 @@
  * One rule that was actually relaxed while placing the order.
  */
 export interface FulfillmentConcession {
+    /** Which rule was relaxed: `gift`, `items` or `quantity`. */
     concern: FulfillmentConcession.Concern;
     /** Worker error code that would have failed a strict order. */
     code: string;
+    /** Human-readable detail, when available. */
     message?: (string | null) | undefined;
     /** Order item this concession is about, if any. */
     item_id?: (string | null) | undefined;
+    /** The product involved, when the concession is about one. */
     url?: (string | null) | undefined;
+    /** Units you asked for. Set on `quantity` concessions. */
     requested_quantity?: (number | null) | undefined;
+    /** Units actually bought. Set on `quantity` concessions. */
     fulfilled_quantity?: (number | null) | undefined;
     /** Accepts any additional properties */
     [key: string]: any;
 }
 
 export namespace FulfillmentConcession {
+    /** Which rule was relaxed: `gift`, `items` or `quantity`. */
     export const Concern = {
         Gift: "gift",
         Items: "items",

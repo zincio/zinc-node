@@ -4,8 +4,12 @@
  * Where this page sits in Amazon's result count.
  */
 export interface SearchShowing {
+    /** Position of the first result on this page. */
     start?: (number | null) | undefined;
+    /** Position of the last result on this page. */
     end?: (number | null) | undefined;
+    /** Total number of results Amazon reports. */
     of?: (number | null) | undefined;
+    /** Number of result pages. */
     pages?: (number | null) | undefined;
 }

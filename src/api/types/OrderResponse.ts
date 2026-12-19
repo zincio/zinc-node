@@ -6,27 +6,45 @@ import type * as Zinc from "../index.js";
  * Response model for order data.
  */
 export interface OrderResponse {
+    /** Order ID. */
     id: string;
+    /** `pending`: queued. `in_progress`: being placed at the retailer. `order_placed`: the retailer accepted it. `order_failed`: it could not be placed; see `job_result`. `cancelled`: cancelled at your request. `cancelled_by_retailer`: the retailer cancelled it. */
     status: Zinc.OrderStatus;
+    /** The most this order may cost, in cents, as set when you created it. */
     max_price: number;
+    /** How many times Zinc has started placing this order, including retries. */
     attempts: number;
+    /** The products in this order, each with its own status. */
     items: Zinc.OrderItemResponse[];
+    /** Where the order ships. Same fields as the address you sent. */
     shipping_address: Record<string, unknown>;
+    /** The key-value pairs you attached when creating the order. */
     metadata?: Record<string, unknown> | undefined;
+    /** Your purchase order number, if you sent one. */
     po_number?: (string | null) | undefined;
+    /** Your ceiling on a seller's shipping and handling days. Null means no limit. */
     handling_days_max?: (number | null) | undefined;
+    /** Whether the order was marked as a gift. */
     is_gift?: boolean | undefined;
+    /** The gift note you sent, if any. */
     gift_message?: (string | null) | undefined;
+    /** Short ID (`zn_acct_…`) of your own saved retailer account the order was placed on. Null when it was placed on a Zinc account. */
     retailer_credentials_id: string | null;
+    /** Internal ID of the retailer account. Zinc staff only; null for everyone else. */
     retailer_credentials_uuid?: (string | null) | undefined;
+    /** The retailer login the order was placed from. Zinc staff only; null for everyone else. */
     buying_account?: (Zinc.OrderBuyingAccount | null) | undefined;
     /** Fulfillment result and price breakdown for a completed or failed order; null while processing. */
     job_result?: (Zinc.OrderJobResult | null) | undefined;
     /** The retailer's own order number(s) for this order (e.g. an Amazon `113-…` ID), as recorded when it was placed. Empty while processing, or if the order never reached the retailer. */
     merchant_order_ids?: string[] | undefined;
+    /** One entry per package. Empty until the retailer or carrier provides tracking. */
     tracking_numbers?: Zinc.TrackingNumberResponse[] | undefined;
+    /** Email of the team member who placed the order. Only set when listing orders across an organization. */
     created_by?: (string | null) | undefined;
+    /** Internal user ID. Zinc staff only; null for everyone else. */
     user_id?: (number | null) | undefined;
+    /** Returns opened on this order. */
     returns?: Zinc.ReturnRequestSummary[] | undefined;
     /** Support cases on this order, newest first. See `/cases`. */
     cases?: Zinc.CaseSummary[] | undefined;
@@ -46,6 +64,8 @@ export interface OrderResponse {
     cancellable_reason?: (string | null) | undefined;
     /** The latest request to cancel this order after it was placed, if any. */
     cancellation?: (Zinc.OrderCancellationResponse | null) | undefined;
+    /** When the order was created (UTC). */
     created_at: string;
+    /** When the order was last updated (UTC). */
     updated_at: string;
 }

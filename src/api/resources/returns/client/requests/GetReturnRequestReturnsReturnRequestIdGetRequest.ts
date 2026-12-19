@@ -7,6 +7,8 @@
  *     }
  */
 export interface GetReturnRequestReturnsReturnRequestIdGetRequest {
+    /** Return ID. */
     return_request_id: string;
+    /** Your API key, as `Bearer YOUR_API_KEY`. */
     authorization?: string | null;
 }

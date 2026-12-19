@@ -6,32 +6,60 @@
  * Common fields are required or have defaults; retailer-specific fields are optional.
  */
 export interface ProductSearchResult {
+    /** The retailer's product identifier, e.g. an Amazon ASIN. */
     product_id: string;
+    /** Product title. */
     title: string;
+    /** Product image URL. */
     image?: (string | null) | undefined;
+    /** Brand name, when reported. */
     brand?: (string | null) | undefined;
+    /** Price in minor units (cents) of `currency_code`, or US cents when that is null. */
     price?: (number | null) | undefined;
+    /** Average customer rating, out of 5. */
     stars?: (number | null) | undefined;
+    /** Number of customer reviews. */
     num_reviews?: (number | null) | undefined;
+    /** Amazon only: estimated number of offers for the product. */
     num_offers_estimate?: (number | null) | undefined;
+    /** Amazon only: Amazon's "N+ bought in past month" figure, a rounded-down count for the last month. Not lifetime sales. */
     num_sales?: (number | null) | undefined;
+    /** Amazon only: extra details shown with the listing. */
     product_details?: (unknown[] | null) | undefined;
+    /** Amazon only: whether this is an Amazon Fresh item. */
     fresh?: (boolean | null) | undefined;
+    /** Amazon only: whether the listing is Prime eligible. */
     prime?: (boolean | null) | undefined;
+    /** Amazon only: whether this is a Prime Pantry item. */
     pantry?: (boolean | null) | undefined;
+    /** Amazon only: whether this is an add-on item, sold only as part of a larger order. */
     addon?: (boolean | null) | undefined;
+    /** Shipping price in cents, when reported (Walmart, Best Buy). */
     ship_price?: (number | null) | undefined;
+    /** Walmart only: UPC barcode number. */
     upc?: (string | null) | undefined;
+    /** Walmart only: manufacturer part number. */
     mpn?: (string | null) | undefined;
+    /** Whether the product can be bought. Null when unknown or not reported for this retailer. */
     available?: (boolean | null) | undefined;
+    /** Whether the product can be shipped to you (Walmart, Best Buy). Null when unknown. */
     available_online?: (boolean | null) | undefined;
+    /** Whether the product is available in stores (Walmart, Best Buy). Null when unknown. */
     available_instore?: (boolean | null) | undefined;
+    /** Walmart only: whether the product ships by freight. */
     freight_shipping?: (boolean | null) | undefined;
+    /** Walmart only: whether the product is a preorder. */
     preorder?: (boolean | null) | undefined;
+    /** Walmart only: whether the product is sold by Walmart itself. */
     first_party_seller?: (boolean | null) | undefined;
+    /** Amazon only: false when the item cannot be ordered through Zinc, true when it might be. Null when not reported. */
     buyapi_hint?: (boolean | null) | undefined;
+    /** Product page URL (Shopify, Etsy). Null elsewhere. */
     url?: (string | null) | undefined;
+    /** Shopify only: ID of the default variant. */
     variant_id?: (string | null) | undefined;
+    /** Currency of `price`, such as `EUR`. Set on Etsy and Amazon UAE results; null elsewhere. */
     currency_code?: (string | null) | undefined;
+    /** Etsy only: true when an option such as size or color must be chosen before ordering. Null when unknown. */
     has_variants?: (boolean | null) | undefined;
 }

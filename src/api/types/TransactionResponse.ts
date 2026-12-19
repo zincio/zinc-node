@@ -10,17 +10,29 @@ import type * as Zinc from "../index.js";
  * Only completed rows affect ``balance``.
  */
 export interface TransactionResponse {
+    /** Transaction ID. */
     id: string;
+    /** The wallet this transaction belongs to. */
     wallet_id: string;
+    /** Amount in cents. */
     amount: number;
+    /** What the transaction is, e.g. `deposit`, `charge`, `fee` or `refund`. */
     type: string;
+    /** `pending`, `completed`, `failed` or `cancelled`. Only completed transactions count toward your balance. */
     status: Zinc.TransactionStatus;
+    /** Stripe PaymentIntent ID (`pi_…`) behind the transaction, if any. */
     stripe_payment_intent_id: string | null;
+    /** Human-readable description, if any. */
     description: string | null;
+    /** Extra data about the transaction. Contents vary by `type`. */
     meta: Record<string, unknown>;
+    /** When the transaction was created (UTC). */
     created_at: string;
+    /** When the transaction was last updated (UTC). */
     updated_at: string;
+    /** Email of the team member whose wallet this is. Only set when you are viewing your team's history. */
     created_by?: (string | null) | undefined;
+    /** Email of the teammate who paid this deposit into someone else's wallet, also set on its refund or lost dispute. Null otherwise. */
     paid_by?: (string | null) | undefined;
     /** How a deposit was paid: `card`, `us_bank_account` (bank debit, 3-5 business days), `wire`, `customer_balance` (bank transfer), `link`, … Treat unknown values as opaque. Null on non-deposit rows. */
     payment_type?: (string | null) | undefined;

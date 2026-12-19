@@ -3,9 +3,13 @@
 import type * as Zinc from "../index.js";
 
 export interface CaseSummary {
+    /** Case ID. */
     id: string;
+    /** The order this case is about. */
     order_id: string;
+    /** The return this case is linked to, if any. */
     return_request_id?: (string | null) | undefined;
+    /** What the case is about. */
     reason: Zinc.CaseReason;
     /** `open` — waiting on Zinc. `waiting_on_customer` — Zinc replied and is waiting on you. `on_hold` — waiting on the retailer or carrier. `closed` — resolved; replying reopens it within the case window. */
     status: Zinc.CaseStatus;
@@ -13,7 +17,10 @@ export interface CaseSummary {
     credited_amount?: number | undefined;
     /** Who opened the case: a teammate's name, or `Zinc support` when Zinc reached out. (The `case.created` webhook's `opened_by` is the side instead: `customer` or `zinc`.) */
     opened_by_name?: (string | null) | undefined;
+    /** When the case was opened (UTC). */
     created_at: string;
+    /** When the case was last updated (UTC). */
     updated_at: string;
+    /** When the case was closed (UTC). Null while it is open. */
     closed_at?: (string | null) | undefined;
 }

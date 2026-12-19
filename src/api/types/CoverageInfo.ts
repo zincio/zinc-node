@@ -11,6 +11,8 @@ import type * as Zinc from "../index.js";
 export interface CoverageInfo {
     /** 'open': listed retailers are not the limit. */
     policy: string;
+    /** Plain-language explanation of which stores Zinc can buy from. */
     summary: string;
+    /** Storefront platforms Zinc supports beyond the listed retailers. */
     platforms?: Zinc.CoveragePlatform[] | undefined;
 }

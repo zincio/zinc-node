@@ -6,7 +6,10 @@ import type * as Zinc from "../index.js";
  * Standard error response body.
  */
 export interface ErrorDetail {
+    /** Machine-readable error code. */
     code: Zinc.ErrorCode;
+    /** Human-readable explanation. */
     message: string;
+    /** Extra context for this error. Contents vary by `code`; null when there is none. */
     details?: (Record<string, unknown> | null) | undefined;
 }

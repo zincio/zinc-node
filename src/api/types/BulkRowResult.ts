@@ -4,13 +4,20 @@
  * Per-row outcome once a batch has been (or is being) processed.
  */
 export interface BulkRowResult {
+    /** Zero-based row index in the uploaded file. */
     index: number;
     /** placed | failed | pending */
     status: string;
+    /** ID of the order created from this row. Null until the row is placed, or if it failed. */
     order_id?: (string | null) | undefined;
+    /** The order's current status, looked up when you make the request. Null when there is no order. */
     order_status?: (string | null) | undefined;
+    /** Why the row failed. Null otherwise. */
     error?: (string | null) | undefined;
+    /** Recipient's full name. Null when the row could not be parsed. */
     recipient?: (string | null) | undefined;
+    /** Product URLs read from the row. */
     product_urls?: string[] | undefined;
+    /** Columns that don't map to an order field, returned as uploaded. */
     passthrough?: Record<string, unknown> | undefined;
 }

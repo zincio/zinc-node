@@ -3,6 +3,8 @@
 import type * as Zinc from "../index.js";
 
 export interface CaseListResponse {
+    /** The cases on this page. */
     cases: Zinc.CaseSummary[];
+    /** Total number of cases matching your filters, across all pages. */
     total: number;
 }

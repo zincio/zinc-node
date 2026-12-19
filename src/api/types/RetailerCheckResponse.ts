@@ -6,6 +6,7 @@ import type * as Zinc from "../index.js";
  * Can Zinc buy from this store, and ship it where the caller wants?
  */
 export interface RetailerCheckResponse {
+    /** The URL you asked about. */
     url: string;
     /** Canonical registrable domain, or null if the URL has none. */
     domain?: (string | null) | undefined;
@@ -17,9 +18,11 @@ export interface RetailerCheckResponse {
     retailer?: (Zinc.RetailerCheckRetailer | null) | undefined;
     /** Detected storefront platform, e.g. 'shopify'. */
     platform?: (string | null) | undefined;
+    /** What the store needs at checkout. Null when not known. */
     checkout?: (Zinc.RetailerCheckCheckout | null) | undefined;
     /** Declared destination countries. Null means no claim either way — the order path enforces nothing, so do not read it as 'US only'. */
     ships_to?: (string[] | null) | undefined;
+    /** Zinc's order history at this store. Null when there is none to report. */
     evidence?: (Zinc.RetailerCheckEvidence | null) | undefined;
     /** What `support` means for this store, in prose, and whether to go ahead. Every orderable tier says so explicitly — `untested` in particular means 'never seen it, try anyway', which the tier name alone does not convey. */
     support_detail: string;

@@ -10,6 +10,8 @@
  * sent yet (e.g. not shipped) or a send is still in flight.
  */
 export interface CustomerNotificationStatus {
+    /** End-customer address the updates go to. */
     email: string;
+    /** True once an email reached the end-customer, false if one bounced or failed, null while none has been sent or a send is in progress. */
     delivered?: (boolean | null) | undefined;
 }

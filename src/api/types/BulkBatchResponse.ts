@@ -6,15 +6,26 @@ import type * as Zinc from "../index.js";
  * A bulk-upload batch and (on the detail endpoint) its per-row results.
  */
 export interface BulkBatchResponse {
+    /** Batch ID. Use it with `GET /orders/bulk/{batch_id}`. */
     id: string;
+    /** Name of the uploaded file, if one was sent. */
     filename?: (string | null) | undefined;
+    /** `pending`: accepted, no rows placed yet. `processing`: rows are being placed. `completed`: every row has been processed, whether it was placed or failed. `failed`: the batch stopped before finishing every row. */
     status: Zinc.BulkBatchStatus;
+    /** Number of rows in the upload. */
     row_count: number;
+    /** Rows that became orders. */
     placed_count: number;
+    /** Rows that could not be turned into an order. */
     failed_count: number;
+    /** Whether you asked to be emailed once every order in the batch is finished. */
     notify_on_complete?: boolean | undefined;
+    /** When that email was sent (UTC). Null until then. */
     notified_at?: (string | null) | undefined;
+    /** When the batch was created (UTC). */
     created_at: string;
+    /** When the batch was last updated (UTC). */
     updated_at: string;
+    /** Result for each row. */
     rows?: Zinc.BulkRowResult[] | undefined;
 }

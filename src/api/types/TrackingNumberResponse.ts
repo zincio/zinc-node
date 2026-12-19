@@ -11,8 +11,11 @@ import type * as Zinc from "../index.js";
  * when ``include=tracking_events`` is requested.
  */
 export interface TrackingNumberResponse {
+    /** Tracking record ID. */
     id: string;
+    /** Shipping carrier, e.g. `ups`. */
     carrier: string;
+    /** The carrier's tracking number. */
     tracking_number: string;
     /** Zinc-issued tracking number under pseudo-carrier ZNLOGIC (format ZPY…YQ). Carrier-independent alias for this shipment; assigned once and never changes, even if the carrier tracking is corrected. */
     zinc_tracking_number?: (string | null) | undefined;
@@ -30,6 +33,7 @@ export interface TrackingNumberResponse {
     order_item_ids?: (string[] | null) | undefined;
     /** Confidence of `order_item_ids`: `exact` means the package cannot carry anything else; `inferred` means at least one entry is a best-effort guess. Null when `order_item_ids` is null. */
     item_mapping?: (TrackingNumberResponse.ItemMapping | null) | undefined;
+    /** When Zinc recorded this tracking number (UTC). */
     created_at: string;
 }
 

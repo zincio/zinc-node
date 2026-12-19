@@ -6,7 +6,9 @@ import type * as Zinc from "../index.js";
  * Public supported-retailer catalog.
  */
 export interface PublicRetailerListResponse {
+    /** The retailers on this page. */
     retailers: Zinc.PublicRetailer[];
+    /** Total number of retailers, across all pages. */
     total: number;
     /** States that the list is the curated set, not the limit of what Zinc can buy from. Additive; existing fields are unchanged. */
     coverage?: (Zinc.CoverageInfo | null) | undefined;

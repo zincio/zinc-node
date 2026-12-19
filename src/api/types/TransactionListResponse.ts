@@ -6,6 +6,8 @@ import type * as Zinc from "../index.js";
  * Response model for listing transactions.
  */
 export interface TransactionListResponse {
+    /** The transactions on this page, newest first. */
     transactions: Zinc.TransactionResponse[];
+    /** Total number of transactions matching your filters, across all pages. */
     total: number;
 }

@@ -11,8 +11,11 @@ import type * as Zinc from "../index.js";
  * fields without revalidating the raw payload.
  */
 export interface OrderPriceComponents {
+    /** Item total before tax, shipping, fees and discounts. */
     subtotal?: (number | null) | undefined;
+    /** Tax charged by the retailer. */
     tax?: (number | null) | undefined;
+    /** Shipping charged by the retailer. */
     shipping?: (number | null) | undefined;
     /** Promotion/free-shipping discount applied by the retailer, as a positive magnitude subtracted from the total. A nonzero `shipping` paired with an equal `discount` means shipping was itemized but waived — the total correctly excludes it. */
     discount?: (number | null) | undefined;
@@ -22,7 +25,9 @@ export interface OrderPriceComponents {
     total?: (number | null) | undefined;
     /** `total` converted to `payment_currency`, the currency actually charged. On an order billed in USD from a non-USD `currency`, this is the USD amount charged, including the FX markup; `total` stays in the retailer's currency. Equal to `total` when no conversion was charged. */
     converted_payment_total?: (number | null) | undefined;
+    /** Currency of `total` and its parts, e.g. `USD`. */
     currency?: (string | null) | undefined;
+    /** Currency actually charged; applies to `converted_payment_total`. */
     payment_currency?: (string | null) | undefined;
     /** Per-product rows making up `subtotal`. Distinct from `line_items`, which carries order-level adjustments (discounts, fees) and shares no fields with these — a discount is never a cart row. Null when the retailer's checkout page did not expose readable line items, so handle both `null` and `[]`. Individual fields may also be null on a row we could only partly read. Best-effort: `sum(line_total)` normally equals `subtotal`, but that is not guaranteed and must not be used as a billing input — the charge is always driven by `total`. */
     cart_items?: (Zinc.OrderCartItem[] | null) | undefined;

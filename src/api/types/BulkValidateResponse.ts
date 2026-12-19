@@ -6,14 +6,24 @@ import type * as Zinc from "../index.js";
  * Dry-run summary returned before any orders are placed.
  */
 export interface BulkValidateResponse {
+    /** The `filename` you sent, echoed back. */
     filename?: (string | null) | undefined;
+    /** Number of rows in the upload. */
     total_rows: number;
+    /** Rows that passed validation. */
     valid_rows: number;
+    /** Rows with at least one error. */
     invalid_rows: number;
+    /** Most the valid rows could cost, in cents: the sum of their `max_price` values plus the per-order API fees. */
     estimated_total_cents: number;
+    /** Your current wallet balance, in cents. */
     wallet_balance_cents: number;
+    /** Whether the batch can be funded: your wallet balance covers `estimated_total_cents` or, when `billed_by_invoice` is true, your account is within its credit limit. */
     sufficient_funds: boolean;
+    /** True when your account is invoiced monthly, so these orders are not drawn from your wallet. */
     billed_by_invoice?: boolean | undefined;
+    /** True when an invoiced account has reached its credit limit. `sufficient_funds` is then false. */
     over_credit_limit?: boolean | undefined;
+    /** Validation result for each row, in upload order. */
     rows?: Zinc.BulkRowValidation[] | undefined;
 }

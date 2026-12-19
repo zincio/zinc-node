@@ -10,7 +10,10 @@ import type * as Zinc from "../index.js";
  * retroactively on every historical order.
  */
 export interface OrderTimelineResponse {
+    /** Order ID. */
     order_id: string;
+    /** The order's current status. */
     current_status: Zinc.OrderStatus;
+    /** What has happened to the order, oldest first. */
     milestones: Zinc.OrderMilestone[];
 }

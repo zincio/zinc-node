@@ -7,6 +7,8 @@
  * competitive signal.
  */
 export interface RetailerCheckEvidence {
+    /** Whether Zinc has placed an order at this store. */
     orders_placed: boolean;
+    /** Date of the most recent order there, if any. */
     last_order_at?: (string | null) | undefined;
 }

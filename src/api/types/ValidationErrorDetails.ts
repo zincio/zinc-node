@@ -3,5 +3,6 @@
 import type * as Zinc from "../index.js";
 
 export interface ValidationErrorDetails {
+    /** One entry per rejected input. */
     errors: Zinc.ValidationErrorField[];
 }

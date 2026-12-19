@@ -4,10 +4,16 @@
  * A single data-API call, for the "recent activity" table.
  */
 export interface RecentCall {
+    /** Which data endpoint was called: one of the keys of `metrics`. */
     endpoint: string;
+    /** When the call was made (UTC). */
     at: string;
+    /** The search text, on search calls. */
     query?: (string | null) | undefined;
+    /** Number of results returned, when recorded. */
     result_count?: (number | null) | undefined;
+    /** The retailer the call was for. */
     retailer?: (string | null) | undefined;
+    /** The product looked up, on product calls. */
     product_id?: (string | null) | undefined;
 }

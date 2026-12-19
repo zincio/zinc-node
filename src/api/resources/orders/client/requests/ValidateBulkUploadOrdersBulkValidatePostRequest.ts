@@ -9,6 +9,7 @@ import type * as Zinc from "../../../../index.js";
  *     }
  */
 export interface ValidateBulkUploadOrdersBulkValidatePostRequest {
+    /** Your API key, as `Bearer YOUR_API_KEY`. */
     authorization?: string | null;
     body: Zinc.BulkUploadRequest;
 }

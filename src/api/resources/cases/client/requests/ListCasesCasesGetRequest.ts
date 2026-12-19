@@ -7,12 +7,18 @@ import type * as Zinc from "../../../../index.js";
  *     {}
  */
 export interface ListCasesCasesGetRequest {
+    /** Number of cases to return */
     limit?: number;
+    /** Number of cases to skip */
     offset?: number;
+    /** Filter by case status */
     status?: Zinc.CaseStatus | null;
+    /** Filter by case reason */
     reason?: Zinc.CaseReason | null;
+    /** Only cases on this order */
     order_id?: string | null;
     /** Partial match on order ID or case ID */
     search?: string | null;
+    /** Your API key, as `Bearer YOUR_API_KEY`. */
     authorization?: string | null;
 }

@@ -11,5 +11,6 @@ export interface ListRetailerCredentialsManagedAccountsGetRequest {
     offset?: number;
     /** Partial match on email or retailer */
     search?: string | null;
+    /** Your API key, as `Bearer YOUR_API_KEY`. */
     authorization?: string | null;
 }

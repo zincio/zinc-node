@@ -7,8 +7,12 @@ import type * as Zinc from "../../../../index.js";
  *     {}
  */
 export interface GetTransactionsWalletTransactionsGetRequest {
+    /** Number of transactions to return */
     limit?: number;
+    /** Number of transactions to skip */
     offset?: number;
+    /** Filter by transaction type. Repeat to ask for several. */
     type?: Zinc.TransactionType[] | null;
+    /** Your API key, as `Bearer YOUR_API_KEY`. */
     authorization?: string | null;
 }

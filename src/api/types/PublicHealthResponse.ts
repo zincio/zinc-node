@@ -3,12 +3,16 @@
 import type * as Zinc from "../index.js";
 
 export interface PublicHealthResponse {
+    /** Overall status: the worst of the component statuses. */
     status: PublicHealthResponse.Status;
+    /** Status of each part of the service. */
     components: Zinc.Components;
+    /** When this status was computed (UTC). Results are cached for a few minutes. */
     updated_at: string;
 }
 
 export namespace PublicHealthResponse {
+    /** Overall status: the worst of the component statuses. */
     export const Status = {
         Up: "up",
         Warning: "warning",

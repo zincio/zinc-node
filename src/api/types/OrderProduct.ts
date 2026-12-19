@@ -12,7 +12,9 @@ import type * as Zinc from "../index.js";
  * }```
  */
 export interface OrderProduct {
+    /** Product page URL on the retailer's site. */
     url: string;
+    /** Number of units to buy, from 1 to 100. */
     quantity?: number | undefined;
     /** Product variants to select (e.g., color, size) */
     variant?: (Zinc.ProductVariant[] | null) | undefined;
@@ -20,4 +22,6 @@ export interface OrderProduct {
     condition_in?: (Zinc.ProductCondition[] | null) | undefined;
     /** Condition denylist. The agent will not buy an offer whose condition is in this list. Each value must be a canonical condition. Omit or send null/[] for no constraint. */
     condition_not_in?: (Zinc.ProductCondition[] | null) | undefined;
+    /** How to personalize this item, at most 250 characters: the text to put on it and choices among the item's own personalization options (font, thread or ink color, placement, monogram style). Text in double quotes is entered exactly as written, never shortened or reworded. Every unit of the line gets the same personalization; for different text, send separate lines with the same `url`. Strict: when the store doesn't offer all of it, the order fails with `personalization_not_applied` and nothing is bought. A personalization fee counts toward `max_price`. Rejected with `personalization_out_of_scope` when it asks for anything another field controls (the variant, quantity, shipping, gift message, price, sellers), money or account changes, file or image uploads, or messaging the seller; and with `personalization_not_available` for an Amazon order without `retailer_credentials_id`. What was entered is reported in the item's `personalization_outcome`. No images. */
+    personalization?: (string | null) | undefined;
 }

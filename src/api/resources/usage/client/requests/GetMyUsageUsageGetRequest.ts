@@ -9,5 +9,6 @@ export interface GetMyUsageUsageGetRequest {
     window_days?: number;
     /** How many recent calls to return. */
     recent?: number;
+    /** Your API key, as `Bearer YOUR_API_KEY`. */
     authorization?: string | null;
 }

@@ -9,9 +9,14 @@
  * audit-logged ``POST /admin/accounts/{short_id}/reveal-credential``.
  */
 export interface OrderBuyingAccount {
+    /** Short ID of the retailer account. */
     short_id: string;
+    /** Login email of the retailer account. */
     email: string;
+    /** Whether the account belongs to Zinc rather than a customer. */
     is_global: boolean;
+    /** Whether a password is saved for the account. */
     has_password: boolean;
+    /** Whether a two-factor secret is saved for the account. */
     has_totp: boolean;
 }
