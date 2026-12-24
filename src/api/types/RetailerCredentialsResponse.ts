@@ -36,6 +36,8 @@ export interface RetailerCredentialsResponse {
     account_type?: Zinc.CredentialAccountType | undefined;
     /** Email address to forward retailer emails to for verification and 2FA code extraction. */
     forwarding_email: string;
+    /** Your proxy for this account, with any password shown as `***`. Null when orders use Zinc's proxies. */
+    proxy_url?: (string | null) | undefined;
     /** When the account was saved (UTC). */
     created_at: string;
     /** When the account was last updated (UTC). */

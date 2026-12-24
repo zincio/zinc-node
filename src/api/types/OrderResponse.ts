@@ -30,10 +30,6 @@ export interface OrderResponse {
     gift_message?: (string | null) | undefined;
     /** Short ID (`zn_acct_…`) of your own saved retailer account the order was placed on. Null when it was placed on a Zinc account. */
     retailer_credentials_id: string | null;
-    /** Internal ID of the retailer account. Zinc staff only; null for everyone else. */
-    retailer_credentials_uuid?: (string | null) | undefined;
-    /** The retailer login the order was placed from. Zinc staff only; null for everyone else. */
-    buying_account?: (Zinc.OrderBuyingAccount | null) | undefined;
     /** Fulfillment result and price breakdown for a completed or failed order; null while processing. */
     job_result?: (Zinc.OrderJobResult | null) | undefined;
     /** The retailer's own order number(s) for this order (e.g. an Amazon `113-…` ID), as recorded when it was placed. Empty while processing, or if the order never reached the retailer. */

@@ -45,7 +45,6 @@ export * from "./LifetimeTotals.js";
 export * from "./LifetimeV1Stats.js";
 export * from "./LineRejection.js";
 export * from "./MarginSpec.js";
-export * from "./OrderBuyingAccount.js";
 export * from "./OrderCancellationResponse.js";
 export * from "./OrderCancellationStatus.js";
 export * from "./OrderCartItem.js";

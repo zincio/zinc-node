@@ -25,4 +25,6 @@ export interface RetailerCredentialsCreate {
     retailer_config?: Record<string, unknown> | null;
     /** `business` for a Walmart Business or Amazon Business login, else `personal`. Only the `walmart` and `amazon` storefronts accept `business`. A Walmart Business order runs on business.walmart.com; an Amazon Business login signs in at business.amazon.com and shops on www.amazon.com. */
     account_type?: Zinc.CredentialAccountType;
+    /** Your own proxy for orders on this account, as `scheme://[user:pass@]host:port` with scheme `http` or `socks5`. The host must be publicly reachable, and the username and password must not contain `&`, `%`, `\` or whitespace. When the host is an IP address, each job checks that its traffic leaves from that same IP, so a gateway that rotates exit IPs must be given by hostname. Without a proxy, orders use Zinc's proxies. */
+    proxy_url?: string | null;
 }

@@ -272,14 +272,6 @@ describe("OrdersClient", () => {
                     is_gift: true,
                     gift_message: "gift_message",
                     retailer_credentials_id: "retailer_credentials_id",
-                    retailer_credentials_uuid: "retailer_credentials_uuid",
-                    buying_account: {
-                        short_id: "short_id",
-                        email: "email",
-                        is_global: true,
-                        has_password: true,
-                        has_totp: true,
-                    },
                     merchant_order_ids: ["merchant_order_ids"],
                     tracking_numbers: [
                         {
@@ -384,14 +376,6 @@ describe("OrdersClient", () => {
             is_gift: true,
             gift_message: "gift_message",
             retailer_credentials_id: "retailer_credentials_id",
-            retailer_credentials_uuid: "retailer_credentials_uuid",
-            buying_account: {
-                short_id: "short_id",
-                email: "email",
-                is_global: true,
-                has_password: true,
-                has_totp: true,
-            },
             job_result: {
                 success: true,
                 error: "error",
@@ -501,6 +485,7 @@ describe("OrdersClient", () => {
                 excluded_merchants: ["excluded_merchants"],
                 included_merchants: ["included_merchants"],
                 first_party_only: true,
+                require_prime: true,
                 shipping: "fast_free",
                 instructions: "instructions",
                 concessions: [{ concern: "gift", code: "code" }],
@@ -687,14 +672,6 @@ describe("OrdersClient", () => {
             is_gift: true,
             gift_message: "gift_message",
             retailer_credentials_id: "retailer_credentials_id",
-            retailer_credentials_uuid: "retailer_credentials_uuid",
-            buying_account: {
-                short_id: "short_id",
-                email: "email",
-                is_global: true,
-                has_password: true,
-                has_totp: true,
-            },
             job_result: {
                 success: true,
                 error: "error",
@@ -804,6 +781,7 @@ describe("OrdersClient", () => {
                 excluded_merchants: ["excluded_merchants"],
                 included_merchants: ["included_merchants"],
                 first_party_only: true,
+                require_prime: true,
                 shipping: "fast_free",
                 instructions: "instructions",
                 concessions: [{ concern: "gift", code: "code" }],

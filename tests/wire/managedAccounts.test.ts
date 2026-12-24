@@ -27,6 +27,7 @@ describe("ManagedAccountsClient", () => {
                     retailer_config: { key: "value" },
                     account_type: "personal",
                     forwarding_email: "forwarding_email",
+                    proxy_url: "proxy_url",
                     created_at: "2024-01-15T09:30:00Z",
                     updated_at: "2024-01-15T09:30:00Z",
                 },
@@ -73,6 +74,7 @@ describe("ManagedAccountsClient", () => {
             retailer_config: { key: "value" },
             account_type: "personal",
             forwarding_email: "forwarding_email",
+            proxy_url: "proxy_url",
             created_at: "2024-01-15T09:30:00Z",
             updated_at: "2024-01-15T09:30:00Z",
         };
@@ -134,6 +136,7 @@ describe("ManagedAccountsClient", () => {
             retailer_config: { key: "value" },
             account_type: "personal",
             forwarding_email: "forwarding_email",
+            proxy_url: "proxy_url",
             created_at: "2024-01-15T09:30:00Z",
             updated_at: "2024-01-15T09:30:00Z",
         };
