@@ -24,6 +24,7 @@ describe("UsageClient", () => {
                     product_id: "product_id",
                 },
             ],
+            fees_estimated: true,
         };
 
         server.mockEndpoint().get("/usage").respondWith().statusCode(200).jsonBody(rawResponseBody).build();

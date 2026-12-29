@@ -21,6 +21,8 @@ export interface ReturnShipmentResponse {
     dropoff_location?: (string | null) | undefined;
     /** The last day to drop off a `qr_dropoff` package. */
     dropoff_by?: (string | null) | undefined;
+    /** Which of the return's `items` go in this package, and how many of each. When the retailer splits a return into several packages, pack each package's items with its label. Empty when unknown. */
+    items?: Zinc.ReturnRequestItem[] | undefined;
 }
 
 export namespace ReturnShipmentResponse {

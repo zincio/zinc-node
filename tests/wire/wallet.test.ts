@@ -18,6 +18,7 @@ describe("WalletClient", () => {
             updated_at: "2024-01-15T09:30:00Z",
             spendable_balance: 1,
             order_fee_cents: 1,
+            pays_from_organization_wallet: true,
             billed_by_invoice: true,
             fee_allowance: { orders_granted: 1, orders_remaining: 1, data_calls_granted: 1, data_calls_remaining: 1 },
             organization_wallet: { balance: 1, owner_email: "owner_email" },

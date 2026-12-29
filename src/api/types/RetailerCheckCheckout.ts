@@ -4,7 +4,7 @@
  * How a customer can pay at this store.
  */
 export interface RetailerCheckCheckout {
-    /** Zinc can check out without a customer account — the store allows guests, or Zinc holds a shared account for it. When false, an order here must carry `retailer_credentials_id`. */
+    /** Zinc can check out without a customer account — the store allows guests, or Zinc holds a shared account for it. When false, an order here must carry `retailer_credentials_id` (at Amazon, an account with Amazon Business access may order without one). */
     guest_checkout: boolean;
     /** The customer can supply their own retailer login. */
     use_your_account: boolean;

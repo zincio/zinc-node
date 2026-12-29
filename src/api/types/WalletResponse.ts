@@ -26,15 +26,17 @@ export interface WalletResponse {
     created_at: string;
     /** When the wallet was last updated (UTC). */
     updated_at: string;
-    /** Balance available to spend on orders, in cents. Excludes in-flight Connect hold reservations, which transiently inflate `balance`. This is the figure the order balance check compares against. */
+    /** Balance available to spend on orders, in cents. Excludes in-flight Connect hold reservations, which transiently inflate `balance`. This is the figure the order balance check compares against: when `pays_from_organization_wallet` is true, that is the organization wallet's spendable balance, not this wallet's. */
     spendable_balance?: number | undefined;
-    /** Zinc's API fee per order, in cents. An order needs `max_price + order_fee_cents` available (plus the notifications add-on when the order opts into customer emails). */
+    /** Zinc's API fee per order, in cents. An order needs `max_price + order_fee_cents` available (plus the notifications add-on when the order opts into customer emails). When `pays_from_organization_wallet` is true, this is the organization wallet holder's fee, which is what your orders are charged. */
     order_fee_cents?: number | undefined;
+    /** True when your organization lets you spend from its wallet: your wallet-funded orders and data calls draw the organization wallet at its holder's prices, so `spendable_balance`, `order_fee_cents` and `fee_allowance` describe that wallet. `balance` is still this wallet's. */
+    pays_from_organization_wallet?: boolean | undefined;
     /** True for bulk-deal customers, who are invoiced monthly. Their orders skip the wallet balance check entirely, so a low balance does not block them. */
     billed_by_invoice?: boolean | undefined;
-    /** Promotional fee-free orders and data calls granted to this account, or null when there are none. Not part of `balance`. While free orders remain, `order_fee_cents` is 0. */
+    /** Promotional fee-free orders and data calls granted to this account (the organization wallet's holder, when `pays_from_organization_wallet` is true), or null when there are none. Not part of `balance`. While free orders remain, `order_fee_cents` is 0. */
     fee_allowance?: (Zinc.WalletFeeAllowance | null) | undefined;
-    /** Your organization's wallet, when it has one and it isn't this wallet: manual top-ups can be sent there. Null otherwise, in test mode, and for OAuth tokens. Orders still draw this wallet, not that one. */
+    /** Your organization's wallet, when it has one and it isn't this wallet: manual top-ups can be sent there. Null otherwise, in test mode, and for OAuth tokens. Orders draw this wallet, not that one, unless `pays_from_organization_wallet` is true. */
     organization_wallet?: (Zinc.OrganizationWalletSummary | null) | undefined;
     /** True when this wallet is your organization's wallet. */
     is_organization_wallet?: boolean | undefined;

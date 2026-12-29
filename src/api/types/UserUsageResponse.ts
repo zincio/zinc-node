@@ -13,4 +13,6 @@ export interface UserUsageResponse {
     metrics: Record<string, Zinc.DataUsageMetric>;
     /** Most recent data calls, newest first, up to `recent`. */
     recent: Zinc.RecentCall[];
+    /** True when the data fees in `metrics` are estimated rather than charged amounts: your organization's wallet pays for data calls (yours, or your teammates' on your wallet), and its batches mix members' calls. Each endpoint's fees are then your answered metered calls times the per-call price. Order fees are always exact. */
+    fees_estimated?: boolean | undefined;
 }

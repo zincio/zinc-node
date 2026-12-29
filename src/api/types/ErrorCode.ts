@@ -29,6 +29,7 @@ export const ErrorCode = {
     UnsupportedCountry: "unsupported_country",
     RetailerCountryNotSupported: "retailer_country_not_supported",
     GuestCheckoutNotSupported: "guest_checkout_not_supported",
+    AmazonAccessUnavailable: "amazon_access_unavailable",
     InstructionsOutOfScope: "instructions_out_of_scope",
     InstructionsNotAvailable: "instructions_not_available",
     PersonalizationOutOfScope: "personalization_out_of_scope",
