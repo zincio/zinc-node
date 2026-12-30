@@ -22,7 +22,11 @@ export interface OrderResponse {
     metadata?: Record<string, unknown> | undefined;
     /** Your purchase order number, if you sent one. */
     po_number?: (string | null) | undefined;
-    /** Your ceiling on a seller's shipping and handling days. Null means no limit. */
+    /** The latest delivery you accept, in days from placement, whether you sent it as `max_delivery_days` or `handling_days_max`. Null means no limit. */
+    max_delivery_days?: (number | null) | undefined;
+    /** The latest delivery day you accept. Null means no limit. */
+    max_delivery_date?: (string | null) | undefined;
+    /** Deprecated: the same value as `max_delivery_days`. */
     handling_days_max?: (number | null) | undefined;
     /** Whether the order was marked as a gift. */
     is_gift?: boolean | undefined;

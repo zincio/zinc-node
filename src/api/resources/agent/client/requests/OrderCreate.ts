@@ -42,7 +42,11 @@ export interface OrderCreate {
     metadata?: Record<string, unknown> | null;
     /** Optional purchase order number for the order. */
     po_number?: string | null;
-    /** Optional ceiling on a seller's shipping and handling days. Omit or send null for no limit. */
+    /** Latest acceptable delivery, in calendar days from when Zinc places the order at the retailer: the order is placed only if the retailer's delivery estimate at checkout is at most this many days out, and otherwise fails with `delivery_date_exceeded` (with the estimated date in the message) before anything is placed or charged. Outside Amazon Business, a checkout that shows no delivery date fails the same way. Counted in UTC. Omit or send null for no limit. Orders placed through Zinc API v1 apply it as a ceiling on the seller's handling days instead. */
+    max_delivery_days?: number | null;
+    /** Latest acceptable delivery day, as an ISO date (`2026-12-22`): like `max_delivery_days`, but a fixed day, so an order that waits in the queue keeps the same deadline. Must not be in the past (UTC). When both are sent, the earlier limit applies. Orders placed through Zinc API v1 apply it as a ceiling on the seller's handling days, counted from when the order is sent to v1. */
+    max_delivery_date?: string | null;
+    /** Deprecated: use `max_delivery_days`, which this is the old name of and behaves exactly like. Sending it together with `max_delivery_days` or `max_delivery_date` returns a 422. */
     handling_days_max?: number | null;
     /** Mark the order as a gift, suppressing prices on the packing slip. If the retailer's checkout offers no free gift option, the order FAILS with `gift_option_unavailable` rather than being placed as a normal order — a gift that arrives with prices visible to the recipient is treated as worse than no order. */
     is_gift?: boolean;

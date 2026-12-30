@@ -46,6 +46,8 @@ describe("AgentClient", () => {
             shipping_address: { key: "value" },
             metadata: { key: "value" },
             po_number: "po_number",
+            max_delivery_days: 1,
+            max_delivery_date: "2023-01-15",
             handling_days_max: 1,
             is_gift: true,
             gift_message: "gift_message",
